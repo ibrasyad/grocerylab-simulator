@@ -65,7 +65,7 @@ export const Header: React.FC<HeaderProps> = ({
  role="tab"
  aria-selected={activeTab === 'studio'}
  onClick={() => onChangeTab('studio')}
- className={`flex items-center gap-1.5 px-3 xl:px-3.5 py-2 rounded-lg text-sm font-semibold whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage transition ${
+ className={`flex items-center gap-1.5 px-3 xl:px-3.5 py-2.5 rounded-lg text-sm font-semibold whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage transition ${
  activeTab === 'studio' ? theme.accentClass : 'opacity-70 hover:opacity-100'
               }`}
             >
@@ -112,7 +112,7 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
 
         {/* Right Side: Preset, Actions, Light/Dark Toggle on Far Right */}
-        <div className="flex items-center justify-end flex-wrap sm:flex-nowrap gap-1.5 xl:gap-2 shrink-0">
+        <div className="flex items-center justify-end flex-wrap xl:flex-nowrap gap-2 xl:gap-2.5 shrink-0">
           {/* Grocery Preset Dropdown */}
           <div className="flex items-center gap-2 px-3 py-2 rounded-lg border border-inherit text-sm bg-black/5 dark:bg-white/5 min-w-0">
             <Sparkles className="w-3.5 h-3.5 text-sage shrink-0" />
@@ -133,7 +133,7 @@ export const Header: React.FC<HeaderProps> = ({
           {/* Share Link Button */}
           <button
  onClick={handleShareClick}
- className={`flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 rounded-md text-xs font-semibold border whitespace-nowrap shrink-0 transition ${theme.buttonClass}`}
+ className={`flex items-center gap-1.5 px-3 xl:px-3.5 py-2.5 rounded-lg text-sm font-semibold border whitespace-nowrap shrink-0 transition ${theme.buttonClass}`}
  title="Copy shareable scenario URL"
           >
             {copiedLink ? (
@@ -172,7 +172,7 @@ export const Header: React.FC<HeaderProps> = ({
           <button
  onClick={onOpenExport}
  disabled={!hasOutput}
- className={`flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 rounded-md text-xs font-semibold border whitespace-nowrap shrink-0 transition disabled:opacity-40 ${theme.buttonClass}`}
+ className={`flex items-center gap-1.5 px-3 xl:px-3.5 py-2.5 rounded-lg text-sm font-semibold border whitespace-nowrap shrink-0 transition disabled:opacity-40 ${theme.buttonClass}`}
           >
             <Download className="w-3.5 h-3.5 shrink-0" />
             <span>Download ZIP</span>
