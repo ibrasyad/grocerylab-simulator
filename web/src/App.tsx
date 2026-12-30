@@ -20,12 +20,28 @@ import * as yaml from 'js-yaml';
 
 type AppSection = 'studio' | 'dashboard' | 'yaml' | 'about';
 
-function getSectionFromHash(): AppSection {
+const SECTION_PATHS: Record<AppSection, string> = {
+  studio: '/',
+  dashboard: '/analytics',
+  yaml: '/yaml',
+  about: '/about',
+};
+
+function getSectionFromPath(): AppSection {
   if (typeof window === 'undefined') return 'studio';
+  const path = window.location.pathname.replace(/\/+$/, '') || '/';
+  if (path === '/analytics') return 'dashboard';
+  if (path === '/yaml') return 'yaml';
+  if (path === '/about') return 'about';
+  return 'studio';
+}
+
+function getSectionFromHash(): AppSection | null {
+  if (typeof window === 'undefined') return null;
   const section = window.location.hash.replace(/^#\/?/, '');
-  return section === 'analytics' ? 'dashboard'
-    : section === 'yaml' || section === 'about' || section === 'studio' ? section
-    : 'studio';
+  if (section === 'analytics') return 'dashboard';
+  if (section === 'yaml' || section === 'about' || section === 'studio') return section;
+  return null;
 }
 
 function extractDateBounds(yamlStr: string): { startDate: string; endDate: string; totalDays: number } {
@@ -57,7 +73,7 @@ function buildBaselineYamlForWindow(startDate: string, endDate: string): string 
 export function App() {
  const initialScenario = useMemo(() => hydrateScenarioFromUrl(), []);
 
- const [activeTab, setActiveTab] = useState<AppSection>(getSectionFromHash);
+ const [activeTab, setActiveTab] = useState<AppSection>(getSectionFromPath);
 
  const [currentPresetId, setCurrentPresetId] = useState<string>(initialScenario.presetId);
  const [configYaml, setConfigYaml] = useState<string>(initialScenario.configYaml);
@@ -82,21 +98,25 @@ export function App() {
 
  const theme = EDITORIAL_THEME;
 
-  // Keep section navigation in sync with the URL and browser history.
+  // Support legacy hash links once, then keep clean paths in sync with browser history.
   useEffect(() => {
-    const syncSectionFromUrl = () => setActiveTab(getSectionFromHash());
-    window.addEventListener('hashchange', syncSectionFromUrl);
-    return () => window.removeEventListener('hashchange', syncSectionFromUrl);
+    const legacySection = getSectionFromHash();
+    if (legacySection) {
+      window.history.replaceState(null, '', `${SECTION_PATHS[legacySection]}${window.location.search}`);
+      setActiveTab(legacySection);
+    }
+
+    const syncSectionFromUrl = () => setActiveTab(getSectionFromPath());
+    window.addEventListener('popstate', syncSectionFromUrl);
+    return () => window.removeEventListener('popstate', syncSectionFromUrl);
   }, []);
 
   const handleNavigateTab = (tab: AppSection) => {
-    const urlSection = tab === 'dashboard' ? 'analytics' : tab;
-    const nextHash = `#/${urlSection}`;
-    if (window.location.hash !== nextHash) {
-      window.location.hash = nextHash;
-    } else {
-      setActiveTab(tab);
+    const nextPath = SECTION_PATHS[tab];
+    if (window.location.pathname !== nextPath || window.location.hash) {
+      window.history.pushState(null, '', `${nextPath}${window.location.search}`);
     }
+    setActiveTab(tab);
   };
 
   // Execute initial simulation inside background worker on mount
