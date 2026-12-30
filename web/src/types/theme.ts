@@ -1,4 +1,4 @@
-export type ThemeMode = 'light';
+export type ThemeMode = 'light' | 'dark';
 export interface ThemeConfig {
  mode: ThemeMode; name: string; bodyClass: string; cardClass: string; headerClass: string;
  borderClass: string; textClass: string; mutedClass: string; accentClass: string;
@@ -6,7 +6,7 @@ export interface ThemeConfig {
  chartGridColor: string; chartTickColor: string; chartTooltipBg: string; chartTooltipBorder: string;
 }
 /** A single editorial visual language replaces the former user-selectable theme system. */
-export const SWISS_THEMES: Record<ThemeMode, ThemeConfig> = { light: {
+export const SWISS_THEMES: Record<'light', ThemeConfig> = { light: {
  mode:'light',name:'GroceryLab Editorial',bodyClass:'bg-paper text-ink',
  cardClass:'bg-surface border-border rounded-sm shadow-sm',headerClass:'bg-paper border-border',
  borderClass:'border-border',textClass:'text-ink',mutedClass:'text-muted',
