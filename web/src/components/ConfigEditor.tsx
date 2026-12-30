@@ -176,9 +176,9 @@ export const ConfigEditor: React.FC<ConfigEditorProps> = ({
           </span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="studio-control-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {/* Card 1: Horizon & Seed */}
-          <div className="space-y-4">
+          <div className="studio-control-group studio-date-group space-y-4">
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide">
               <Calendar className="w-3.5 h-3.5 opacity-70" />
               <span>Date Horizon</span>
@@ -241,7 +241,7 @@ export const ConfigEditor: React.FC<ConfigEditorProps> = ({
           </div>
 
           {/* Card 2: Global Behavior Multipliers (Affects All Personas) */}
-          <div className="space-y-3.5">
+          <div className="studio-control-group space-y-3.5">
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide">
               <Gauge className="w-3.5 h-3.5 opacity-70" />
               <span>Global Behavior Multipliers</span>
@@ -301,7 +301,7 @@ export const ConfigEditor: React.FC<ConfigEditorProps> = ({
           </div>
 
           {/* Card 3: Global Variance & Retention */}
-          <div className="space-y-3.5">
+          <div className="studio-control-group space-y-3.5">
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide">
               <Activity className="w-3.5 h-3.5 opacity-70" />
               <span>Variance &amp; Retention</span>
@@ -405,7 +405,7 @@ export const ConfigEditor: React.FC<ConfigEditorProps> = ({
         </div>
 
         {/* Toggle Button to Open Complete / Advanced Engine Controls */}
-        <div className="pt-2 flex justify-center">
+        <div className="studio-advanced-toggle pt-2 flex justify-center">
           <button
  onClick={() => setShowAdvanced(!showAdvanced)}
  className={`studio-disclosure flex items-center gap-2 px-4 py-2 rounded text-xs font-semibold border ${theme.buttonClass} transition`} aria-expanded={showAdvanced}
@@ -590,7 +590,7 @@ export const ConfigEditor: React.FC<ConfigEditorProps> = ({
 
               {/* Persona-specific timing overrides */}
               {Object.keys(parsedConfig.personas || {}).length > 0 && (
-                <div className="space-y-3 pt-4 border-t border-inherit">
+                <div className="studio-control-group space-y-3 pt-4 border-t border-inherit">
                   <div className="flex items-center gap-3 flex-wrap">
                     <h4 className="text-xs font-bold uppercase tracking-wider">Persona Timing Overrides</h4>
                     <select
@@ -694,7 +694,7 @@ export const ConfigEditor: React.FC<ConfigEditorProps> = ({
               )}
 
               {/* Peak visit hours */}
-              <div className="space-y-3 pt-4 border-t border-inherit">
+              <div className="studio-control-group space-y-3 pt-4 border-t border-inherit">
                 <div className="gl-section-heading">
                   <div className="flex items-center gap-2">
                     <Zap className="w-4 h-4 text-sage" />
