@@ -1,17 +1,17 @@
 import React, { useState, useMemo } from 'react';
 import {
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  Tooltip,
-  ResponsiveContainer,
-  LineChart,
-  Line,
-  CartesianGrid,
-  ReferenceLine,
-  Rectangle,
-  Legend,
+ BarChart,
+ Bar,
+ XAxis,
+ YAxis,
+ Tooltip,
+ ResponsiveContainer,
+ LineChart,
+ Line,
+ CartesianGrid,
+ ReferenceLine,
+ Rectangle,
+ Legend,
 } from 'recharts';
 import { TrendingUp, ShoppingCart, DollarSign, Percent, Award, GitCompareArrows, Layers, FileDiff, ChevronDown, ChevronUp, Cpu } from 'lucide-react';
 import { DailyMetric, SimulationSummary } from '../types/simulation';
@@ -21,243 +21,243 @@ import { EngineKind } from '../engine/workerProtocol';
 import { diffYamlConfigs, formatDiffValue } from '../utils/yamlDiff';
 
 interface SummaryDashboardProps {
-  summary: SimulationSummary;
-  baselineSummary: SimulationSummary | null;
-  configYaml?: string;
-  engineUsed?: EngineKind | null;
-  elapsedMs?: number | null;
-  theme: ThemeConfig;
+ summary: SimulationSummary;
+ baselineSummary: SimulationSummary | null;
+ configYaml?: string;
+ engineUsed?: EngineKind | null;
+ elapsedMs?: number | null;
+ theme: ThemeConfig;
 }
 
 type AggregationInterval = 'daily' | 'weekly' | 'monthly' | 'yearly';
 
 interface AggregatedBucket {
-  label: string;
-  revenue: number;
-  baselineRevenue: number;
-  diffRevenue: number;
-  diffPct: number | null;
-  transactions: number;
-  baselineTransactions: number;
-  diffTransactions: number;
+ label: string;
+ revenue: number;
+ baselineRevenue: number;
+ diffRevenue: number;
+ diffPct: number | null;
+ transactions: number;
+ baselineTransactions: number;
+ diffTransactions: number;
 }
 
 function aggregateMetrics(raw: DailyMetric[], interval: AggregationInterval): Map<string, { label: string; revenue: number; transactions: number }> {
-  const result = new Map<string, { label: string; revenue: number; transactions: number }>();
-  if (raw.length === 0) return result;
+ const result = new Map<string, { label: string; revenue: number; transactions: number }>();
+ if (raw.length === 0) return result;
 
-  if (interval === 'daily') {
-    raw.forEach((d, idx) => {
-      const key = `${idx}:${d.date}`;
-      result.set(key, {
-        label: d.date.slice(5),
-        revenue: d.gross_revenue,
-        transactions: d.transactions,
+ if (interval === 'daily') {
+ raw.forEach((d, idx) => {
+ const key = `${idx}:${d.date}`;
+ result.set(key, {
+ label: d.date.slice(5),
+ revenue: d.gross_revenue,
+ transactions: d.transactions,
       });
     });
-    return result;
+ return result;
   }
 
-  if (interval === 'weekly') {
-    let currentWeekRev = 0;
-    let currentWeekTrx = 0;
-    let weekNumber = 1;
-    for (let i = 0; i < raw.length; i++) {
-      currentWeekRev += raw[i].gross_revenue;
-      currentWeekTrx += raw[i].transactions;
-      if ((i + 1) % 7 === 0 || i === raw.length - 1) {
-        const label = `W${weekNumber}`;
-        result.set(label, {
-          label,
-          revenue: currentWeekRev,
-          transactions: currentWeekTrx,
+ if (interval === 'weekly') {
+ let currentWeekRev = 0;
+ let currentWeekTrx = 0;
+ let weekNumber = 1;
+ for (let i = 0; i < raw.length; i++) {
+ currentWeekRev += raw[i].gross_revenue;
+ currentWeekTrx += raw[i].transactions;
+ if ((i + 1) % 7 === 0 || i === raw.length - 1) {
+ const label = `W${weekNumber}`;
+ result.set(label, {
+ label,
+ revenue: currentWeekRev,
+ transactions: currentWeekTrx,
         });
-        currentWeekRev = 0;
-        currentWeekTrx = 0;
-        weekNumber++;
+ currentWeekRev = 0;
+ currentWeekTrx = 0;
+ weekNumber++;
       }
     }
-    return result;
+ return result;
   }
 
-  if (interval === 'monthly') {
-    for (const d of raw) {
-      const monthKey = d.date.slice(0, 7);
-      const existing = result.get(monthKey) || { label: monthKey, revenue: 0, transactions: 0 };
-      existing.revenue += d.gross_revenue;
-      existing.transactions += d.transactions;
-      result.set(monthKey, existing);
+ if (interval === 'monthly') {
+ for (const d of raw) {
+ const monthKey = d.date.slice(0, 7);
+ const existing = result.get(monthKey) || { label: monthKey, revenue: 0, transactions: 0 };
+ existing.revenue += d.gross_revenue;
+ existing.transactions += d.transactions;
+ result.set(monthKey, existing);
     }
-    return result;
+ return result;
   }
 
-  for (const d of raw) {
-    const yearKey = d.date.slice(0, 4);
-    const existing = result.get(yearKey) || { label: yearKey, revenue: 0, transactions: 0 };
-    existing.revenue += d.gross_revenue;
-    existing.transactions += d.transactions;
-    result.set(yearKey, existing);
+ for (const d of raw) {
+ const yearKey = d.date.slice(0, 4);
+ const existing = result.get(yearKey) || { label: yearKey, revenue: 0, transactions: 0 };
+ existing.revenue += d.gross_revenue;
+ existing.transactions += d.transactions;
+ result.set(yearKey, existing);
   }
-  return result;
+ return result;
 }
 
 export const SummaryDashboard: React.FC<SummaryDashboardProps> = ({
-  summary,
-  baselineSummary,
-  configYaml,
-  engineUsed,
-  elapsedMs,
-  theme,
+ summary,
+ baselineSummary,
+ configYaml,
+ engineUsed,
+ elapsedMs,
+ theme,
 }) => {
-  const [interval, setInterval] = useState<AggregationInterval>('daily');
-  const [showAllDiffs, setShowAllDiffs] = useState(false);
-  const [isDiffExpanded, setIsDiffExpanded] = useState(true);
+ const [interval, setInterval] = useState<AggregationInterval>('daily');
+ const [showAllDiffs, setShowAllDiffs] = useState(false);
+ const [isDiffExpanded, setIsDiffExpanded] = useState(true);
 
-  const yamlDiff = useMemo(() => {
-    if (!configYaml) return { entries: [], parseError: null };
-    return diffYamlConfigs(DEFAULT_CONFIG_YAML, configYaml);
+ const yamlDiff = useMemo(() => {
+ if (!configYaml) return { entries: [], parseError: null };
+ return diffYamlConfigs(DEFAULT_CONFIG_YAML, configYaml);
   }, [configYaml]);
 
-  const visibleDiffs = showAllDiffs ? yamlDiff.entries : yamlDiff.entries.slice(0, 8);
+ const visibleDiffs = showAllDiffs ? yamlDiff.entries : yamlDiff.entries.slice(0, 8);
 
-  const formatIDR = (val: number) =>
-    new Intl.NumberFormat('id-ID', {
-      style: 'currency',
-      currency: 'IDR',
-      maximumFractionDigits: 0,
+ const formatIDR = (val: number) =>
+ new Intl.NumberFormat('id-ID', {
+ style: 'currency',
+ currency: 'IDR',
+ maximumFractionDigits: 0,
     }).format(val);
 
-  const formatSignedIDR = (val: number) => {
-    const prefix = val > 0 ? '+' : val < 0 ? '-' : '';
-    return `${prefix}${formatIDR(Math.abs(val))}`;
+ const formatSignedIDR = (val: number) => {
+ const prefix = val > 0 ? '+' : val < 0 ? '-' : '';
+ return `${prefix}${formatIDR(Math.abs(val))}`;
   };
 
-  const formatCompactIDR = (val: number) => {
-    const abs = Math.abs(val);
-    const sign = val < 0 ? '-' : '';
-    if (abs >= 1_000_000) return `${sign}${(abs / 1_000_000).toFixed(1)}M`;
-    if (abs >= 1_000) return `${sign}${(abs / 1_000).toFixed(0)}k`;
-    return `${val}`;
+ const formatCompactIDR = (val: number) => {
+ const abs = Math.abs(val);
+ const sign = val < 0 ? '-' : '';
+ if (abs >= 1_000_000) return `${sign}${(abs / 1_000_000).toFixed(1)}M`;
+ if (abs >= 1_000) return `${sign}${(abs / 1_000).toFixed(0)}k`;
+ return `${val}`;
   };
 
-  const userDays = Math.max(1, summary.daily_metrics.length);
-  const baselineDays = baselineSummary ? Math.max(1, baselineSummary.daily_metrics.length) : userDays;
-  const startDate = summary.daily_metrics[0]?.date || '';
-  const endDate = summary.daily_metrics[summary.daily_metrics.length - 1]?.date || '';
+ const userDays = Math.max(1, summary.daily_metrics.length);
+ const baselineDays = baselineSummary ? Math.max(1, baselineSummary.daily_metrics.length) : userDays;
+ const startDate = summary.daily_metrics[0]?.date || '';
+ const endDate = summary.daily_metrics[summary.daily_metrics.length - 1]?.date || '';
 
-  const baselineLineColor = theme.mode === 'dark' ? '#94a3b8' : '#64748b';
-  const positiveColor = '#10b981';
-  const negativeColor = '#f43f5e';
+ const baselineLineColor = theme.mode === 'dark' ? '#A9A192' : '#625D53';
+ const positiveColor = theme.mode === 'dark' ? '#8FB07F' : '#526F46';
+ const negativeColor = theme.mode === 'dark' ? '#D97E72' : '#B55245';
 
-  const computeDelta = (current: number, baseline: number) => {
-    if (!baselineSummary || baseline === 0) return null;
-    const diff = current - baseline;
-    const pct = (diff / baseline) * 100;
-    const sign = pct >= 0 ? '+' : '';
-    return {
-      diff,
-      pct,
-      text: `${sign}${pct.toFixed(1)}% vs ${baselineDays}d baseline`,
-      isPositive: diff >= 0,
+ const computeDelta = (current: number, baseline: number) => {
+ if (!baselineSummary || baseline === 0) return null;
+ const diff = current - baseline;
+ const pct = (diff / baseline) * 100;
+ const sign = pct >= 0 ? '+' : '';
+ return {
+ diff,
+ pct,
+ text: `${sign}${pct.toFixed(1)}% vs ${baselineDays}d baseline`,
+ isPositive: diff >= 0,
     };
   };
 
-  const revenueDelta = baselineSummary ? computeDelta(summary.total_revenue, baselineSummary.total_revenue) : null;
-  const ordersDelta = baselineSummary ? computeDelta(summary.total_transactions, baselineSummary.total_transactions) : null;
-  const aovDelta = baselineSummary ? computeDelta(summary.average_order_value, baselineSummary.average_order_value) : null;
-  const convDelta = baselineSummary ? computeDelta(summary.overall_conversion_rate, baselineSummary.overall_conversion_rate) : null;
+ const revenueDelta = baselineSummary ? computeDelta(summary.total_revenue, baselineSummary.total_revenue) : null;
+ const ordersDelta = baselineSummary ? computeDelta(summary.total_transactions, baselineSummary.total_transactions) : null;
+ const aovDelta = baselineSummary ? computeDelta(summary.average_order_value, baselineSummary.average_order_value) : null;
+ const convDelta = baselineSummary ? computeDelta(summary.overall_conversion_rate, baselineSummary.overall_conversion_rate) : null;
 
   // Prepare Funnel Comparison Data
-  const funnelStages = ['landing_page', 'product_view', 'add_to_cart', 'checkout', 'paid'];
-  const funnelData = funnelStages.map((stage) => {
-    const count = summary.funnel_breakdown[stage] || 0;
-    const baseCount = summary.funnel_breakdown['landing_page'] || 1;
-    const baselineCount = baselineSummary?.funnel_breakdown[stage] || 0;
-    const baselineBaseCount = baselineSummary?.funnel_breakdown['landing_page'] || 1;
-    const diff = count - baselineCount;
-    const diffPct = baselineCount > 0 ? (diff / baselineCount) * 100 : null;
-    return {
-      stage: stage.replace(/_/g, ' ').toUpperCase(),
-      sessions: count,
-      baselineSessions: baselineCount,
-      diff,
-      diffPct,
-      dropoffPct: Math.round((count / baseCount) * 100),
-      baselineDropoffPct: Math.round((baselineCount / baselineBaseCount) * 100),
+ const funnelStages = ['landing_page', 'product_view', 'add_to_cart', 'checkout', 'paid'];
+ const funnelData = funnelStages.map((stage) => {
+ const count = summary.funnel_breakdown[stage] || 0;
+ const baseCount = summary.funnel_breakdown['landing_page'] || 1;
+ const baselineCount = baselineSummary?.funnel_breakdown[stage] || 0;
+ const baselineBaseCount = baselineSummary?.funnel_breakdown['landing_page'] || 1;
+ const diff = count - baselineCount;
+ const diffPct = baselineCount > 0 ? (diff / baselineCount) * 100 : null;
+ return {
+ stage: stage.replace(/_/g, ' ').toUpperCase(),
+ sessions: count,
+ baselineSessions: baselineCount,
+ diff,
+ diffPct,
+ dropoffPct: Math.round((count / baseCount) * 100),
+ baselineDropoffPct: Math.round((baselineCount / baselineBaseCount) * 100),
     };
   });
 
   // Aggregate Current & Baseline metrics side-by-side across Daily / Weekly / Monthly / Yearly
-  const aggregatedComparisonData: AggregatedBucket[] = useMemo(() => {
-    const currentMap = aggregateMetrics(summary.daily_metrics, interval);
-    const baselineMap = aggregateMetrics(baselineSummary?.daily_metrics || [], interval);
+ const aggregatedComparisonData: AggregatedBucket[] = useMemo(() => {
+ const currentMap = aggregateMetrics(summary.daily_metrics, interval);
+ const baselineMap = aggregateMetrics(baselineSummary?.daily_metrics || [], interval);
 
-    const orderedKeys: string[] = [];
-    const seen = new Set<string>();
-    for (const k of currentMap.keys()) {
-      orderedKeys.push(k);
-      seen.add(k);
+ const orderedKeys: string[] = [];
+ const seen = new Set<string>();
+ for (const k of currentMap.keys()) {
+ orderedKeys.push(k);
+ seen.add(k);
     }
-    for (const k of baselineMap.keys()) {
-      if (!seen.has(k)) orderedKeys.push(k);
+ for (const k of baselineMap.keys()) {
+ if (!seen.has(k)) orderedKeys.push(k);
     }
 
-    return orderedKeys.map((key) => {
-      const cur = currentMap.get(key);
-      const base = baselineMap.get(key);
-      const revenue = cur?.revenue ?? 0;
-      const baselineRevenue = base?.revenue ?? 0;
-      const diffRevenue = revenue - baselineRevenue;
-      const diffPct = baselineRevenue > 0 ? (diffRevenue / baselineRevenue) * 100 : null;
-      const transactions = cur?.transactions ?? 0;
-      const baselineTransactions = base?.transactions ?? 0;
-      return {
-        label: cur?.label || base?.label || key,
-        revenue,
-        baselineRevenue,
-        diffRevenue,
-        diffPct,
-        transactions,
-        baselineTransactions,
-        diffTransactions: transactions - baselineTransactions,
+ return orderedKeys.map((key) => {
+ const cur = currentMap.get(key);
+ const base = baselineMap.get(key);
+ const revenue = cur?.revenue ?? 0;
+ const baselineRevenue = base?.revenue ?? 0;
+ const diffRevenue = revenue - baselineRevenue;
+ const diffPct = baselineRevenue > 0 ? (diffRevenue / baselineRevenue) * 100 : null;
+ const transactions = cur?.transactions ?? 0;
+ const baselineTransactions = base?.transactions ?? 0;
+ return {
+ label: cur?.label || base?.label || key,
+ revenue,
+ baselineRevenue,
+ diffRevenue,
+ diffPct,
+ transactions,
+ baselineTransactions,
+ diffTransactions: transactions - baselineTransactions,
       };
     });
   }, [summary.daily_metrics, baselineSummary, interval]);
 
   // Category Revenue Comparison sorted by absolute variance
-  const categoryComparison = useMemo(() => {
-    const catKeys = new Set([
+ const categoryComparison = useMemo(() => {
+ const catKeys = new Set([
       ...Object.keys(summary.category_revenue || {}),
       ...Object.keys(baselineSummary?.category_revenue || {}),
     ]);
-    return Array.from(catKeys)
+ return Array.from(catKeys)
       .map((category) => {
-        const current = summary.category_revenue[category] || 0;
-        const baseline = baselineSummary?.category_revenue[category] || 0;
-        const diff = current - baseline;
-        const diffPct = baseline > 0 ? (diff / baseline) * 100 : null;
-        return {
-          category: category.replace(/_/g, ' '),
-          current,
-          baseline,
-          diff,
-          diffPct,
+ const current = summary.category_revenue[category] || 0;
+ const baseline = baselineSummary?.category_revenue[category] || 0;
+ const diff = current - baseline;
+ const diffPct = baseline > 0 ? (diff / baseline) * 100 : null;
+ return {
+ category: category.replace(/_/g, ' '),
+ current,
+ baseline,
+ diff,
+ diffPct,
         };
       })
       .sort((a, b) => Math.abs(b.diff) - Math.abs(a.diff) || b.current - a.current)
       .slice(0, 8);
   }, [summary.category_revenue, baselineSummary]);
 
-  return (
+ return (
     <div className="space-y-6">
       {/* Matched Horizon Context Strip + Engine Metadata */}
       {baselineSummary && (
         <div className={`px-4 py-2.5 border ${theme.borderClass} ${theme.cardClass} flex flex-wrap items-center justify-between gap-2 text-xs`}>
           <div className="flex items-center gap-2 flex-wrap">
-            <GitCompareArrows className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+            <GitCompareArrows className="w-4 h-4 text-sage" />
             <span className="font-semibold">Matched Baseline Active:</span>
             <span className={theme.mutedClass}>
-              Comparing <span className="font-mono font-semibold">{userDays} days</span> ({startDate} &rarr; {endDate}) against default config over the same <span className="font-mono font-semibold">{baselineDays}-day</span> window.
+ Comparing <span className="font-mono font-semibold">{userDays} days</span> ({startDate} &rarr; {endDate}) against default config over the same <span className="font-mono font-semibold">{baselineDays}-day</span> window.
             </span>
           </div>
           <div className="flex items-center flex-wrap gap-4 text-[11px] font-mono">
@@ -270,11 +270,11 @@ export const SummaryDashboard: React.FC<SummaryDashboardProps> = ({
             )}
             <span className="flex items-center gap-1.5">
               <span className="inline-block w-3 h-0.5" style={{ backgroundColor: theme.chartLineColor }} />
-              Current
+ Current
             </span>
             <span className="flex items-center gap-1.5 opacity-80">
               <span className="inline-block w-3 border-t-2 border-dashed" style={{ borderColor: baselineLineColor }} />
-              Baseline ({baselineDays}d)
+ Baseline ({baselineDays}d)
             </span>
           </div>
         </div>
@@ -291,11 +291,11 @@ export const SummaryDashboard: React.FC<SummaryDashboardProps> = ({
           <div className="text-2xl font-bold font-mono tracking-tight">{formatIDR(summary.total_revenue)}</div>
           {baselineSummary && (
             <div className={`text-[11px] font-mono mt-1 ${theme.mutedClass}`}>
-              Baseline ({baselineDays}d): {formatIDR(baselineSummary.total_revenue)}
+ Baseline ({baselineDays}d): {formatIDR(baselineSummary.total_revenue)}
             </div>
           )}
           {revenueDelta && (
-            <div className={`text-xs mt-1.5 font-medium font-mono ${revenueDelta.isPositive ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`}>
+            <div className={`text-xs mt-1.5 font-medium font-mono ${revenueDelta.isPositive ? 'text-sage' : 'text-danger'}`}>
               {revenueDelta.text} ({formatSignedIDR(revenueDelta.diff)})
             </div>
           )}
@@ -312,11 +312,11 @@ export const SummaryDashboard: React.FC<SummaryDashboardProps> = ({
           </div>
           {baselineSummary && (
             <div className={`text-[11px] font-mono mt-1 ${theme.mutedClass}`}>
-              Baseline ({baselineDays}d): {baselineSummary.total_transactions.toLocaleString()}
+ Baseline ({baselineDays}d): {baselineSummary.total_transactions.toLocaleString()}
             </div>
           )}
           {ordersDelta && (
-            <div className={`text-xs mt-1.5 font-medium font-mono ${ordersDelta.isPositive ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`}>
+            <div className={`text-xs mt-1.5 font-medium font-mono ${ordersDelta.isPositive ? 'text-sage' : 'text-danger'}`}>
               {ordersDelta.text} ({ordersDelta.diff >= 0 ? '+' : ''}{ordersDelta.diff.toLocaleString()})
             </div>
           )}
@@ -333,11 +333,11 @@ export const SummaryDashboard: React.FC<SummaryDashboardProps> = ({
           </div>
           {baselineSummary && (
             <div className={`text-[11px] font-mono mt-1 ${theme.mutedClass}`}>
-              Baseline ({baselineDays}d): {(baselineSummary.overall_conversion_rate * 100).toFixed(2)}%
+ Baseline ({baselineDays}d): {(baselineSummary.overall_conversion_rate * 100).toFixed(2)}%
             </div>
           )}
           {convDelta && (
-            <div className={`text-xs mt-1.5 font-medium font-mono ${convDelta.isPositive ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`}>
+            <div className={`text-xs mt-1.5 font-medium font-mono ${convDelta.isPositive ? 'text-sage' : 'text-danger'}`}>
               {convDelta.text} ({convDelta.diff >= 0 ? '+' : ''}{(convDelta.diff * 100).toFixed(2)} pp)
             </div>
           )}
@@ -352,11 +352,11 @@ export const SummaryDashboard: React.FC<SummaryDashboardProps> = ({
           <div className="text-2xl font-bold font-mono tracking-tight">{formatIDR(summary.average_order_value)}</div>
           {baselineSummary && (
             <div className={`text-[11px] font-mono mt-1 ${theme.mutedClass}`}>
-              Baseline ({baselineDays}d): {formatIDR(baselineSummary.average_order_value)}
+ Baseline ({baselineDays}d): {formatIDR(baselineSummary.average_order_value)}
             </div>
           )}
           {aovDelta && (
-            <div className={`text-xs mt-1.5 font-medium font-mono ${aovDelta.isPositive ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`}>
+            <div className={`text-xs mt-1.5 font-medium font-mono ${aovDelta.isPositive ? 'text-sage' : 'text-danger'}`}>
               {aovDelta.text} ({formatSignedIDR(aovDelta.diff)})
             </div>
           )}
@@ -383,22 +383,22 @@ export const SummaryDashboard: React.FC<SummaryDashboardProps> = ({
                 <XAxis dataKey="stage" tick={{ fill: theme.chartTickColor, fontSize: 10 }} />
                 <YAxis tick={{ fill: theme.chartTickColor, fontSize: 10 }} />
                 <Tooltip
-                  content={({ active, payload, label }) => {
-                    if (!active || !payload?.length) return null;
-                    const row = payload[0].payload;
-                    const sign = row.diff >= 0 ? '+' : '';
-                    return (
+ content={({ active, payload, label }) => {
+ if (!active || !payload?.length) return null;
+ const row = payload[0].payload;
+ const sign = row.diff >= 0 ? '+' : '';
+ return (
                       <div
-                        className="p-2.5 rounded-lg border text-xs shadow-md font-mono space-y-1"
-                        style={{ backgroundColor: theme.chartTooltipBg, borderColor: theme.chartTooltipBorder }}
+ className="p-2.5 rounded-lg border text-xs shadow-md font-mono space-y-1"
+ style={{ backgroundColor: theme.chartTooltipBg, borderColor: theme.chartTooltipBorder }}
                       >
                         <div className="font-bold">{label}</div>
                         <div>Current: {row.sessions.toLocaleString()} ({row.dropoffPct}%)</div>
                         {baselineSummary && (
                           <>
                             <div className="opacity-75">Baseline: {row.baselineSessions.toLocaleString()} ({row.baselineDropoffPct}%)</div>
-                            <div className={row.diff >= 0 ? 'text-emerald-500 font-semibold' : 'text-rose-500 font-semibold'}>
-                              Diff: {sign}{row.diff.toLocaleString()} {row.diffPct !== null ? `(${sign}${row.diffPct.toFixed(1)}%)` : ''}
+                            <div className={row.diff >= 0 ? 'text-sage font-semibold' : 'text-danger font-semibold'}>
+ Diff: {sign}{row.diff.toLocaleString()} {row.diffPct !== null ? `(${sign}${row.diffPct.toFixed(1)}%)` : ''}
                             </div>
                           </>
                         )}
@@ -422,12 +422,12 @@ export const SummaryDashboard: React.FC<SummaryDashboardProps> = ({
                 <div key={row.stage} className="text-center">
                   <div className={`text-[10px] truncate ${theme.mutedClass}`}>{row.stage}</div>
                   <div
-                    className={`text-[11px] font-mono font-bold ${
-                      row.diff === 0
+ className={`text-[11px] font-mono font-bold ${
+ row.diff === 0
                         ? theme.mutedClass
                         : row.diff > 0
-                        ? 'text-emerald-600 dark:text-emerald-400'
-                        : 'text-rose-600 dark:text-rose-400'
+                        ? 'text-sage'
+                        : 'text-danger'
                     }`}
                   >
                     {row.diffPct === null ? '—' : `${row.diff >= 0 ? '+' : ''}${row.diffPct.toFixed(1)}%`}
@@ -450,10 +450,10 @@ export const SummaryDashboard: React.FC<SummaryDashboardProps> = ({
             <div className="flex items-center gap-1 p-0.5 rounded border border-inherit bg-black/5 dark:bg-white/5 text-[11px]">
               {(['daily', 'weekly', 'monthly', 'yearly'] as AggregationInterval[]).map((mode) => (
                 <button
-                  key={mode}
-                  onClick={() => setInterval(mode)}
-                  className={`px-2 py-0.5 rounded capitalize font-medium transition ${
-                    interval === mode ? theme.accentClass : 'opacity-70 hover:opacity-100'
+ key={mode}
+ onClick={() => setInterval(mode)}
+ className={`px-2 py-0.5 rounded capitalize font-medium transition ${
+ interval === mode ? theme.accentClass : 'opacity-70 hover:opacity-100'
                   }`}
                 >
                   {mode}
@@ -469,21 +469,21 @@ export const SummaryDashboard: React.FC<SummaryDashboardProps> = ({
                 <XAxis dataKey="label" tick={{ fill: theme.chartTickColor, fontSize: 9 }} />
                 <YAxis tick={{ fill: theme.chartTickColor, fontSize: 9 }} tickFormatter={formatCompactIDR} />
                 <Tooltip
-                  content={({ active, payload, label }) => {
-                    if (!active || !payload?.length) return null;
-                    const row = payload[0].payload as AggregatedBucket;
-                    return (
+ content={({ active, payload, label }) => {
+ if (!active || !payload?.length) return null;
+ const row = payload[0].payload as AggregatedBucket;
+ return (
                       <div
-                        className="p-2.5 rounded-lg border text-xs shadow-md font-mono space-y-1"
-                        style={{ backgroundColor: theme.chartTooltipBg, borderColor: theme.chartTooltipBorder }}
+ className="p-2.5 rounded-lg border text-xs shadow-md font-mono space-y-1"
+ style={{ backgroundColor: theme.chartTooltipBg, borderColor: theme.chartTooltipBorder }}
                       >
                         <div className="font-bold">{label}</div>
                         <div>Current: {formatIDR(row.revenue)} ({row.transactions} orders)</div>
                         {baselineSummary && (
                           <>
                             <div className="opacity-75">Baseline: {formatIDR(row.baselineRevenue)} ({row.baselineTransactions} orders)</div>
-                            <div className={row.diffRevenue >= 0 ? 'text-emerald-500 font-semibold' : 'text-rose-500 font-semibold'}>
-                              Diff: {formatSignedIDR(row.diffRevenue)}
+                            <div className={row.diffRevenue >= 0 ? 'text-sage font-semibold' : 'text-danger font-semibold'}>
+ Diff: {formatSignedIDR(row.diffRevenue)}
                               {row.diffPct !== null ? ` (${row.diffRevenue >= 0 ? '+' : ''}${row.diffPct.toFixed(1)}%)` : ''}
                             </div>
                           </>
@@ -496,13 +496,13 @@ export const SummaryDashboard: React.FC<SummaryDashboardProps> = ({
                 <Line type="monotone" dataKey="revenue" name="Current" stroke={theme.chartLineColor} strokeWidth={2} dot={{ r: 2 }} />
                 {baselineSummary && (
                   <Line
-                    type="monotone"
-                    dataKey="baselineRevenue"
-                    name={`Baseline (${baselineDays}d)`}
-                    stroke={baselineLineColor}
-                    strokeWidth={1.75}
-                    strokeDasharray="4 4"
-                    dot={false}
+ type="monotone"
+ dataKey="baselineRevenue"
+ name={`Baseline (${baselineDays}d)`}
+ stroke={baselineLineColor}
+ strokeWidth={1.75}
+ strokeDasharray="4 4"
+ dot={false}
                   />
                 )}
               </LineChart>
@@ -531,17 +531,17 @@ export const SummaryDashboard: React.FC<SummaryDashboardProps> = ({
                   <YAxis tick={{ fill: theme.chartTickColor, fontSize: 9 }} tickFormatter={formatCompactIDR} />
                   <ReferenceLine y={0} stroke={theme.chartTickColor} strokeWidth={1} />
                   <Tooltip
-                    content={({ active, payload, label }) => {
-                      if (!active || !payload?.length) return null;
-                      const row = payload[0].payload as AggregatedBucket;
-                      const ordSign = row.diffTransactions >= 0 ? '+' : '';
-                      return (
+ content={({ active, payload, label }) => {
+ if (!active || !payload?.length) return null;
+ const row = payload[0].payload as AggregatedBucket;
+ const ordSign = row.diffTransactions >= 0 ? '+' : '';
+ return (
                         <div
-                          className="p-2.5 rounded-lg border text-xs shadow-md font-mono space-y-1"
-                          style={{ backgroundColor: theme.chartTooltipBg, borderColor: theme.chartTooltipBorder }}
+ className="p-2.5 rounded-lg border text-xs shadow-md font-mono space-y-1"
+ style={{ backgroundColor: theme.chartTooltipBg, borderColor: theme.chartTooltipBorder }}
                         >
                           <div className="font-bold">{label}</div>
-                          <div className={row.diffRevenue >= 0 ? 'text-emerald-500 font-semibold' : 'text-rose-500 font-semibold'}>
+                          <div className={row.diffRevenue >= 0 ? 'text-sage font-semibold' : 'text-danger font-semibold'}>
                             &Delta; Revenue: {formatSignedIDR(row.diffRevenue)}
                             {row.diffPct !== null ? ` (${row.diffRevenue >= 0 ? '+' : ''}${row.diffPct.toFixed(1)}%)` : ''}
                           </div>
@@ -552,12 +552,12 @@ export const SummaryDashboard: React.FC<SummaryDashboardProps> = ({
                     }}
                   />
                   <Bar
-                    dataKey="diffRevenue"
-                    name="Revenue Diff"
-                    radius={[3, 3, 0, 0]}
-                    shape={(props: any) => {
-                      const fill = (props?.payload?.diffRevenue ?? 0) >= 0 ? positiveColor : negativeColor;
-                      return <Rectangle {...props} fill={fill} />;
+ dataKey="diffRevenue"
+ name="Revenue Diff"
+ radius={[3, 3, 0, 0]}
+ shape={(props: any) => {
+ const fill = (props?.payload?.diffRevenue ?? 0) >= 0 ? positiveColor : negativeColor;
+ return <Rectangle {...props} fill={fill} />;
                     }}
                   />
                 </BarChart>
@@ -569,7 +569,7 @@ export const SummaryDashboard: React.FC<SummaryDashboardProps> = ({
           <div className={`p-5 border ${theme.borderClass} ${theme.cardClass} flex flex-col`}>
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
-                <Layers className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                <Layers className="w-4 h-4 text-sage" />
                 <div>
                   <h3 className="text-xs font-bold uppercase tracking-wider">Where Categories Differ</h3>
                   <p className={`text-xs ${theme.mutedClass}`}>Top categories by revenue variance vs. {baselineDays}d baseline</p>
@@ -593,12 +593,12 @@ export const SummaryDashboard: React.FC<SummaryDashboardProps> = ({
                       <td className="py-2 px-2 text-right font-mono">{formatIDR(cat.current)}</td>
                       <td className="py-2 px-2 text-right font-mono opacity-70">{formatIDR(cat.baseline)}</td>
                       <td
-                        className={`py-2 px-2 text-right font-mono font-semibold ${
-                          cat.diff === 0
+ className={`py-2 px-2 text-right font-mono font-semibold ${
+ cat.diff === 0
                             ? theme.mutedClass
                             : cat.diff > 0
-                            ? 'text-emerald-600 dark:text-emerald-400'
-                            : 'text-rose-600 dark:text-rose-400'
+                            ? 'text-sage'
+                            : 'text-danger'
                         }`}
                       >
                         {formatSignedIDR(cat.diff)}
@@ -622,10 +622,10 @@ export const SummaryDashboard: React.FC<SummaryDashboardProps> = ({
         <div className={`p-5 border ${theme.borderClass} ${theme.cardClass} space-y-3`}>
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <FileDiff className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+              <FileDiff className="w-4 h-4 text-sage" />
               <div>
                 <h3 className="text-xs font-bold uppercase tracking-wider">
-                  What Changed vs. Default YAML
+ What Changed vs. Default YAML
                 </h3>
                 <p className={`text-xs ${theme.mutedClass}`}>
                   {yamlDiff.parseError
@@ -639,8 +639,8 @@ export const SummaryDashboard: React.FC<SummaryDashboardProps> = ({
 
             {yamlDiff.entries.length > 0 && (
               <button
-                onClick={() => setIsDiffExpanded((prev) => !prev)}
-                className={`flex items-center gap-1 px-2.5 py-1 rounded border text-[11px] font-medium transition ${theme.buttonClass}`}
+ onClick={() => setIsDiffExpanded((prev) => !prev)}
+ className={`flex items-center gap-1 px-2.5 py-1 rounded border text-[11px] font-medium transition ${theme.buttonClass}`}
               >
                 <span>{isDiffExpanded ? 'Hide Diff' : 'Show Diff'}</span>
                 {isDiffExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
@@ -666,7 +666,7 @@ export const SummaryDashboard: React.FC<SummaryDashboardProps> = ({
                         <td className={`py-1.5 px-2 text-[11px] ${theme.mutedClass}`}>
                           {formatDiffValue(entry.defaultValue)}
                         </td>
-                        <td className="py-1.5 px-2 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
+                        <td className="py-1.5 px-2 text-[11px] font-semibold text-sage">
                           {formatDiffValue(entry.currentValue)}
                         </td>
                       </tr>
@@ -677,8 +677,8 @@ export const SummaryDashboard: React.FC<SummaryDashboardProps> = ({
 
               {yamlDiff.entries.length > 8 && (
                 <button
-                  onClick={() => setShowAllDiffs((prev) => !prev)}
-                  className={`text-[11px] font-mono underline underline-offset-2 ${theme.mutedClass} hover:opacity-100`}
+ onClick={() => setShowAllDiffs((prev) => !prev)}
+ className={`text-[11px] font-mono underline underline-offset-2 ${theme.mutedClass} hover:opacity-100`}
                 >
                   {showAllDiffs
                     ? 'Show top 8 changes'
@@ -693,7 +693,7 @@ export const SummaryDashboard: React.FC<SummaryDashboardProps> = ({
       {/* Top Products Table */}
       <div className={`p-5 border ${theme.borderClass} ${theme.cardClass}`}>
         <div className="flex items-center gap-2 mb-4">
-          <Award className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+          <Award className="w-4 h-4 text-sage" />
           <h3 className="text-xs font-bold uppercase tracking-wider">Top Selling Grocery Items</h3>
         </div>
         <div className="overflow-x-auto">
