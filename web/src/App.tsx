@@ -11,7 +11,7 @@ import { DEFAULT_CONFIG_YAML } from './engine/defaultConfig';
 import { runSimulationAsync, RunningTask } from './engine/engineClient';
 import { EngineKind, WorkerProgressPhase } from './engine/workerProtocol';
 import { SimulationOutput } from './types/simulation';
-import { SWISS_THEMES } from './types/theme';
+import { EDITORIAL_THEME } from './types/theme';
 import { buildShareUrl, hydrateScenarioFromUrl } from './utils/shareUrl';
 import { validateSimulationConfig } from './utils/configValidation';
 import { SITE_CONTENT } from './content/siteContent';
@@ -70,7 +70,7 @@ export function App() {
  const [simError, setSimError] = useState<string | null>(initialScenario.error);
  const [isExportOpen, setIsExportOpen] = useState<boolean>(false);
 
- const theme = SWISS_THEMES.light;
+ const theme = EDITORIAL_THEME;
 
   // Execute initial simulation inside background worker on mount
  useEffect(() => {
