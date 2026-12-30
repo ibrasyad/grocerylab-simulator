@@ -262,7 +262,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({
  Export Dataset Packages
             </h2>
           </div>
-          <button
+          <button type="button"
  ref={closeButtonRef}
  onClick={onClose}
  aria-label="Close export modal"
@@ -292,7 +292,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({
  Includes all 5 CSV tables, active <span className="font-mono">simulation_config.yaml</span>, and <span className="font-mono">README_SQL_STARTER.md</span>.
               </p>
             </div>
-            <button
+            <button type="button"
  onClick={downloadAllZip}
  disabled={isZipping}
  className={`px-3.5 py-1.5 text-xs font-bold rounded shadow-sm flex items-center gap-1.5 shrink-0 transition active:scale-95 disabled:opacity-50 ${theme.accentClass}`}
@@ -344,7 +344,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({
                       <div className={`text-[10px] ${theme.mutedClass}`}>{t.desc} &bull; {t.count.toLocaleString()} rows</div>
                     </div>
                   </div>
-                  <button
+                  <button type="button"
  onClick={() => triggerDownload(t.name, t.getter(), 'text/csv')}
  className={`p-1.5 rounded border ${theme.buttonClass} transition`}
  title={`Download ${t.name}`}
@@ -360,7 +360,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({
 
         {/* Footer */}
         <div className={`px-6 py-3 border-t ${theme.borderClass} flex justify-end bg-black/5 dark:bg-white/5`}>
-          <button
+          <button type="button"
  onClick={onClose}
  className={`px-3 py-1 text-xs font-medium rounded border ${theme.buttonClass}`}
           >
