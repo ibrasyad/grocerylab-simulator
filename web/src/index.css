@@ -70,7 +70,7 @@
   --color-surface-elevated: #FCFBF7;
   --color-ink: #2F2F2F;
   --color-muted: #625D53;
-  --color-border: #D8CCBA;
+  --color-border: #C9BDAA;
   --color-sage: #526F46;
   --color-sage-hover: #445D3A;
   --color-sage-soft: #DCE5D5;
@@ -87,7 +87,7 @@
   --color-surface-elevated: #2A2721;
   --color-ink: #EDE8DC;
   --color-muted: #A9A192;
-  --color-border: #3E3A32;
+  --color-border: #4B463D;
   --color-sage: #8FB07F;
   --color-sage-hover: #A2C293;
   --color-sage-soft: rgb(143 176 127 / 18%);
@@ -174,11 +174,9 @@
 
 /* Readability defaults: the original UI used 10–12px copy throughout.
    Keep compact metadata compact, but make labels and supporting text legible. */
-@layer utilities {
-  .text-xs { font-size: 0.8125rem; line-height: 1.45; }
-  .text-\\[11px\\] { font-size: 0.75rem; line-height: 1.45; }
-  .text-\\[10px\\] { font-size: 0.75rem; line-height: 1.4; }
-}
+[class~="text-xs"] { font-size: 0.8125rem !important; line-height: 1.45 !important; }
+[class~="text-[11px]"] { font-size: 0.75rem !important; line-height: 1.45 !important; }
+[class~="text-[10px]"] { font-size: 0.75rem !important; line-height: 1.4 !important; }
 
 /* Consistent, accessible form controls across the configuration studio. */
 input:not([type="checkbox"]):not([type="radio"]),
@@ -197,6 +195,7 @@ textarea {
 }
 
 input[type="number"] {
+  min-width: 4.75rem;
   text-align: right;
   padding-inline: 0.625rem 0.75rem;
   font-variant-numeric: tabular-nums;
