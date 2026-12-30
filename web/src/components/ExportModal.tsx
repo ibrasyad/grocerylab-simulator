@@ -134,6 +134,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({
  const [downloadSuccess, setDownloadSuccess] = useState<string | null>(null);
  const [includePersona, setIncludePersona] = useState(false);
  const closeButtonRef = useRef<HTMLButtonElement>(null);
+ const dialogRef = useRef<HTMLDivElement>(null);
 
  useEffect(() => {
  if (!isOpen) return;
@@ -141,16 +142,40 @@ export const ExportModal: React.FC<ExportModalProps> = ({
  const previouslyFocused = document.activeElement as HTMLElement | null;
  closeButtonRef.current?.focus();
 
+ const previousOverflow = document.body.style.overflow;
+ document.body.style.overflow = 'hidden';
+
  const handleKeyDown = (event: KeyboardEvent) => {
  if (event.key === 'Escape') {
  event.preventDefault();
  onClose();
-      }
-    };
+ return;
+ }
+ if (event.key !== 'Tab' || !dialogRef.current) return;
+
+ const focusable = Array.from(dialogRef.current.querySelectorAll<HTMLElement>(
+ 'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
+ ));
+ if (focusable.length === 0) {
+ event.preventDefault();
+ dialogRef.current.focus();
+ return;
+ }
+ const first = focusable[0];
+ const last = focusable[focusable.length - 1];
+ if (event.shiftKey && document.activeElement === first) {
+ event.preventDefault();
+ last.focus();
+ } else if (!event.shiftKey && document.activeElement === last) {
+ event.preventDefault();
+ first.focus();
+ }
+ };
 
  window.addEventListener('keydown', handleKeyDown);
  return () => {
  window.removeEventListener('keydown', handleKeyDown);
+ document.body.style.overflow = previousOverflow;
  previouslyFocused?.focus?.();
     };
   }, [isOpen, onClose]);
@@ -224,6 +249,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({
  aria-modal="true"
  aria-labelledby="export-modal-title"
  aria-describedby="export-modal-description"
+ aria-describedby="export-modal-description"
     >
       <div
  className={`export-dialog border ${theme.borderClass} ${theme.cardClass} w-full max-w-xl shadow-2xl overflow-hidden flex flex-col`}
@@ -263,7 +289,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({
                 <h3 className="text-xs font-bold uppercase tracking-wide text-sage">Complete Dataset ZIP Bundle</h3>
                 <span className="text-[10px] font-mono opacity-75">100% Full Export</span>
               </div>
-              <p className={`text-[11px] ${theme.mutedClass} mt-0.5`}>
+              <p id="export-modal-description" className={`text-[11px] ${theme.mutedClass} mt-0.5`}>
  Includes all 5 CSV tables, active <span className="font-mono">simulation_config.yaml</span>, and <span className="font-mono">README_SQL_STARTER.md</span>.
               </p>
             </div>
@@ -323,6 +349,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({
  onClick={() => triggerDownload(t.name, t.getter(), 'text/csv')}
  className={`p-1.5 rounded border ${theme.buttonClass} transition`}
  title={`Download ${t.name}`}
+ aria-label={`Download ${t.name} CSV`}
  aria-label={`Download ${t.name} CSV`}
                   >
                     <Download className="w-3.5 h-3.5" />
