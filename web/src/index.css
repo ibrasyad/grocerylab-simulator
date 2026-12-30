@@ -232,3 +232,44 @@ button:disabled {
     min-height: 2.5rem;
   }
 }
+
+
+/* Shared layout primitives for dense configuration surfaces. */
+@layer components {
+  .gl-field-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 0.625rem;
+    min-width: 0;
+  }
+
+  .gl-field-row > :first-child {
+    min-width: 0;
+  }
+
+  .gl-field-row input[type="number"],
+  .gl-field-row select {
+    width: auto;
+    max-width: 7rem;
+  }
+
+  .gl-field-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+    gap: 0.625rem;
+  }
+
+  .gl-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.875rem;
+    min-width: 0;
+  }
+
+  .gl-section-heading > :first-child {
+    min-width: 0;
+  }
+}
