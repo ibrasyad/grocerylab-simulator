@@ -39,7 +39,33 @@ jobs:
         run: cargo test --manifest-path engine/Cargo.toml
 
       - name: Compile Rust Engine to WebAssembly
-        run: wasm-pack build engine --target web --out-dir ../web/src/wasm-pkg --release
+        shell: bash
+        run: |
+          max_attempts=3
+          attempt=1
+
+          while [ "$attempt" -le "$max_attempts" ]; do
+            echo "WebAssembly build attempt $attempt/$max_attempts"
+
+            if wasm-pack build engine --target web --out-dir ../web/src/wasm-pkg --release; then
+              echo "WebAssembly build succeeded on attempt $attempt."
+              exit 0
+            else
+              build_status=$?
+              echo "WebAssembly build failed on attempt $attempt (exit code $build_status)." >&2
+            fi
+
+            if [ "$attempt" -lt "$max_attempts" ]; then
+              delay=$((attempt * 10))
+              echo "Retrying in $delay seconds..."
+              sleep "$delay"
+            fi
+
+            attempt=$((attempt + 1))
+          done
+
+          echo "WebAssembly build failed after $max_attempts attempts." >&2
+          exit "$build_status"
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
