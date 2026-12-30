@@ -161,7 +161,7 @@ export const ConfigEditor: React.FC<ConfigEditorProps> = ({
  LEVEL 1: GENERAL QUICK CONTROLS (Always Visible)
       ========================================================================= */}
       <div className={`p-6 border ${theme.borderClass} ${theme.cardClass} space-y-6`}>
-        <div className="flex items-center justify-between border-b pb-4 border-inherit gap-3 flex-wrap">
+        <div className="gl-section-heading border-b pb-4 border-inherit">
           <div>
             <div className="flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-sage" />
@@ -222,7 +222,7 @@ export const ConfigEditor: React.FC<ConfigEditorProps> = ({
 
             {/* Random Seed */}
             <div>
-              <div className="flex items-center justify-between mb-1">
+              <div className="gl-section-heading mb-1">
                 <label className={`text-[11px] ${theme.mutedClass}`}>Random Seed (Reproducibility)</label>
                 <button
  onClick={rollRandomSeed}
@@ -427,7 +427,7 @@ export const ConfigEditor: React.FC<ConfigEditorProps> = ({
       {showAdvanced && (
         <div className={`p-6 border ${theme.borderClass} ${theme.cardClass} space-y-6 animate-in fade-in duration-200`}>
           {/* Sub-Navigation for Advanced Engine Tabs */}
-          <div className="flex items-center justify-between border-b pb-3 border-inherit flex-wrap gap-2">
+          <div className="gl-section-heading border-b pb-3 border-inherit">
             <div className="flex items-center gap-2">
               <Layers className="w-4 h-4 text-sage" />
               <h3 className="text-sm font-bold uppercase tracking-wider">Comprehensive Engine Spec</h3>
@@ -695,7 +695,7 @@ export const ConfigEditor: React.FC<ConfigEditorProps> = ({
 
               {/* Peak visit hours */}
               <div className="space-y-3 pt-4 border-t border-inherit">
-                <div className="flex items-center justify-between flex-wrap gap-2">
+                <div className="gl-section-heading">
                   <div className="flex items-center gap-2">
                     <Zap className="w-4 h-4 text-sage" />
                     <div>
@@ -718,7 +718,7 @@ export const ConfigEditor: React.FC<ConfigEditorProps> = ({
  const hour = peak?.hour || { min: 0, max: 23, avg: 12 };
  return (
                       <div key={peakKey} className="p-3 rounded border border-inherit bg-black/5 dark:bg-white/5 space-y-2">
-                        <div className="flex items-center justify-between">
+                        <div className="gl-section-heading">
                           <span className="font-bold uppercase tracking-wider text-sage">
                             {peakKey}
                           </span>
