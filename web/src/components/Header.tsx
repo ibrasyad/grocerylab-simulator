@@ -24,10 +24,10 @@ export const Header: React.FC<HeaderProps> = ({ currentPresetId, onSelectPreset,
  };
  return <header className="site-header">
   <div className="header-inner">
-   <a className="brand-lockup" href="#" onClick={e => { e.preventDefault(); onChangeTab('studio'); }} aria-label="GroceryLab home">
+   <button type="button" className="brand-lockup" onClick={() => onChangeTab('studio')} aria-label="Go to GroceryLab Studio">
     <BrandMark className="brand-mark" /><span className="brand-name">GroceryLab<span className="brand-period">.</span></span>
     <span className="brand-version">{SITE_CONTENT.brand.version}</span>
-   </a>
+   </button>
    <nav className="primary-nav" aria-label="Main navigation">
     {navigation.map(({id,label,icon:Icon}) => <button key={id} type="button" className={`nav-link ${activeTab===id?'is-active':''}`} aria-current={activeTab===id?'page':undefined} aria-controls="main-content" onClick={()=>onChangeTab(id)}>
      <Icon size={15} strokeWidth={1.8}/><span>{label}</span>
@@ -38,7 +38,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPresetId, onSelectPreset,
      {PRESET_SCENARIOS.map(p=><option key={p.id} value={p.id}>{p.title}</option>)}
     </select></label>
     <button type="button" onClick={handleShareClick} className="icon-action" title="Copy shareable scenario URL" aria-label={copiedLink?'Link copied':'Share scenario'}>
-     {copiedLink?<Check size={16}/>:<Share2 size={16}/>}<span>{copiedLink?'Copied':'Share'}</span>
+     {copiedLink?<Check size={16}/>:<Share2 size={16}/>}<span role="status" aria-live="polite">{copiedLink?'Copied':'Share'}</span>
     </button>
     <button type="button" onClick={onOpenExport} disabled={!hasOutput} className="icon-action export-action"><Download size={16}/><span>Export</span></button>
     <button type="button" onClick={onRunSimulation} disabled={isRunning} aria-busy={isRunning} className="run-action">
