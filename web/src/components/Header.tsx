@@ -44,7 +44,7 @@ export const Header: React.FC<HeaderProps> = ({
 
  return (
     <header className={`border-b ${theme.headerClass} sticky top-0 z-30 px-3 xl:px-5 py-2 transition-colors duration-150`}>
-      <div className="max-w-7xl mx-auto flex flex-wrap lg:flex-nowrap items-center gap-x-4 gap-y-2 min-w-0">
+      <div className="max-w-7xl mx-auto flex flex-wrap xl:flex-nowrap items-center gap-x-4 gap-y-2 min-w-0">
         {/* Brand */}
         <div className="flex items-center gap-2 shrink-0 min-h-9">
           <BrandMark className="h-8 w-8" />
@@ -99,7 +99,7 @@ export const Header: React.FC<HeaderProps> = ({
         </nav>
 
         {/* Preset and actions */}
-        <div className="flex flex-1 flex-wrap lg:flex-nowrap items-center justify-end gap-1.5 min-w-0">
+        <div className="flex flex-1 flex-wrap xl:flex-nowrap items-center justify-end gap-1.5 min-w-0">
           <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-inherit text-xs bg-black/5 dark:bg-white/5 min-w-0">
             <Sparkles className="w-3 h-3 text-sage shrink-0" />
             <select
