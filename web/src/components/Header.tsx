@@ -43,84 +43,70 @@ export const Header: React.FC<HeaderProps> = ({
   };
 
  return (
-    <header className={`border-b ${theme.headerClass} sticky top-0 z-30 px-4 xl:px-6 py-3 transition-colors duration-150`}>
-      <div className="max-w-7xl mx-auto flex flex-col gap-3">
-        {/* Brand & Primary Tabs */}
-        <div className="flex flex-wrap items-center justify-between gap-3 min-w-0">
-          <div className="flex items-center gap-2.5 shrink-0 min-h-10">
-            <BrandMark className="h-9 w-9" />
-            <span className="font-bold text-base leading-none tracking-tight whitespace-nowrap">{SITE_CONTENT.brand.name}</span>
-            <span className={`text-xs font-mono tabular-nums whitespace-nowrap ${theme.mutedClass}`}>
-              {SITE_CONTENT.brand.version}
-            </span>
-          </div>
-
-          {/* Primary View Tabs */}
-          <nav
- role="tablist"
- aria-label="Primary application views"
- className="flex flex-wrap items-center gap-1 p-1 rounded-xl border border-inherit bg-black/5 dark:bg-white/5 w-fit max-w-full"
-          >
-            <button
- role="tab"
- aria-selected={activeTab === 'studio'}
- onClick={() => onChangeTab('studio')}
- className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-lg text-sm font-semibold whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage transition ${
- activeTab === 'studio' ? theme.accentClass : theme.mutedClass
-              }`}
-            >
-              <Sliders className="w-3.5 h-3.5 shrink-0" />
-              <span>{SITE_CONTENT.nav.studio}</span>
-            </button>
-
-            <button
- role="tab"
- aria-selected={activeTab === 'dashboard'}
- onClick={() => onChangeTab('dashboard')}
- className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-lg text-sm font-semibold whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage transition ${
- activeTab === 'dashboard' ? theme.accentClass : theme.mutedClass
-              }`}
-            >
-              <BarChart3 className="w-3.5 h-3.5 shrink-0" />
-              <span>{SITE_CONTENT.nav.dashboard}</span>
-            </button>
-
-            <button
- role="tab"
- aria-selected={activeTab === 'yaml'}
- onClick={() => onChangeTab('yaml')}
- className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-lg text-sm font-semibold whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage transition ${
- activeTab === 'yaml' ? theme.accentClass : theme.mutedClass
-              }`}
-            >
-              <Code className="w-3.5 h-3.5 shrink-0" />
-              <span>{SITE_CONTENT.nav.yaml}</span>
-            </button>
-
-            <button
- role="tab"
- aria-selected={activeTab === 'about'}
- onClick={() => onChangeTab('about')}
- className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-lg text-sm font-semibold whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage transition ${
- activeTab === 'about' ? theme.accentClass : theme.mutedClass
-              }`}
-            >
-              <Info className="w-3.5 h-3.5 shrink-0" />
-              <span>{SITE_CONTENT.nav.about}</span>
-            </button>
-          </nav>
+    <header className={`border-b ${theme.headerClass} sticky top-0 z-30 px-3 xl:px-5 py-2 transition-colors duration-150`}>
+      <div className="max-w-7xl mx-auto flex flex-wrap lg:flex-nowrap items-center gap-x-4 gap-y-2 min-w-0">
+        {/* Brand */}
+        <div className="flex items-center gap-2 shrink-0 min-h-9">
+          <BrandMark className="h-8 w-8" />
+          <span className="font-bold text-sm leading-none tracking-tight whitespace-nowrap">{SITE_CONTENT.brand.name}</span>
+          <span className={`text-[10px] font-mono tabular-nums whitespace-nowrap ${theme.mutedClass}`}>
+            {SITE_CONTENT.brand.version}
+          </span>
         </div>
 
-        {/* Right Side: Preset, Actions, Light/Dark Toggle on Far Right */}
-        <div className="flex flex-wrap items-center justify-end gap-2 min-w-0">
-          {/* Grocery Preset Dropdown */}
-          <div className="flex items-center gap-2 px-3 py-2 rounded-lg border border-inherit text-sm bg-black/5 dark:bg-white/5 min-w-0">
-            <Sparkles className="w-3.5 h-3.5 text-sage shrink-0" />
+        {/* Primary View Tabs */}
+        <nav
+          role="tablist"
+          aria-label="Primary application views"
+          className="flex flex-nowrap items-center gap-0.5 p-0.5 rounded-lg border border-inherit bg-black/5 dark:bg-white/5 shrink-0"
+        >
+          <button
+            role="tab"
+            aria-selected={activeTab === 'studio'}
+            onClick={() => onChangeTab('studio')}
+            className={`flex items-center gap-1 px-2 py-1.5 rounded-md text-xs font-semibold whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage transition ${activeTab === 'studio' ? theme.accentClass : theme.mutedClass}`}
+          >
+            <Sliders className="w-3 h-3 shrink-0" />
+            <span>{SITE_CONTENT.nav.studio}</span>
+          </button>
+          <button
+            role="tab"
+            aria-selected={activeTab === 'dashboard'}
+            onClick={() => onChangeTab('dashboard')}
+            className={`flex items-center gap-1 px-2 py-1.5 rounded-md text-xs font-semibold whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage transition ${activeTab === 'dashboard' ? theme.accentClass : theme.mutedClass}`}
+          >
+            <BarChart3 className="w-3 h-3 shrink-0" />
+            <span>{SITE_CONTENT.nav.dashboard}</span>
+          </button>
+          <button
+            role="tab"
+            aria-selected={activeTab === 'yaml'}
+            onClick={() => onChangeTab('yaml')}
+            className={`flex items-center gap-1 px-2 py-1.5 rounded-md text-xs font-semibold whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage transition ${activeTab === 'yaml' ? theme.accentClass : theme.mutedClass}`}
+          >
+            <Code className="w-3 h-3 shrink-0" />
+            <span>{SITE_CONTENT.nav.yaml}</span>
+          </button>
+          <button
+            role="tab"
+            aria-selected={activeTab === 'about'}
+            onClick={() => onChangeTab('about')}
+            className={`flex items-center gap-1 px-2 py-1.5 rounded-md text-xs font-semibold whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage transition ${activeTab === 'about' ? theme.accentClass : theme.mutedClass}`}
+          >
+            <Info className="w-3 h-3 shrink-0" />
+            <span>{SITE_CONTENT.nav.about}</span>
+          </button>
+        </nav>
+
+        {/* Preset and actions */}
+        <div className="flex flex-1 flex-wrap lg:flex-nowrap items-center justify-end gap-1.5 min-w-0">
+          <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-inherit text-xs bg-black/5 dark:bg-white/5 min-w-0">
+            <Sparkles className="w-3 h-3 text-sage shrink-0" />
             <select
- value={currentPresetId}
- onChange={(e) => onSelectPreset(e.target.value)}
- aria-label="Simulation preset"
- className="bg-transparent text-sm font-medium focus:outline-none cursor-pointer pr-1 max-w-[min(42vw,210px)] truncate"
+              value={currentPresetId}
+              onChange={(e) => onSelectPreset(e.target.value)}
+              aria-label="Simulation preset"
+              className="bg-transparent text-xs font-medium focus:outline-none cursor-pointer pr-1 w-36 max-w-[18vw] truncate"
             >
               {PRESET_SCENARIOS.map((p) => (
                 <option key={p.id} value={p.id} className={theme.mode === 'dark' ? 'bg-[#23211C] text-[#EDE8DC]' : 'bg-[#FCFBF7] text-[#2F2F2F]'}>
@@ -130,66 +116,50 @@ export const Header: React.FC<HeaderProps> = ({
             </select>
           </div>
 
-          {/* Share Link Button */}
           <button
- onClick={handleShareClick}
- className={`flex items-center gap-1.5 px-3 xl:px-3.5 py-2.5 rounded-lg text-sm font-semibold border whitespace-nowrap shrink-0 transition ${theme.buttonClass}`}
- title="Copy shareable scenario URL"
+            onClick={handleShareClick}
+            className={`flex items-center gap-1 px-2.5 py-2 rounded-lg text-xs font-semibold border whitespace-nowrap shrink-0 transition ${theme.buttonClass}`}
+            title="Copy shareable scenario URL"
+            aria-label={copiedLink ? "Link copied" : "Share scenario"}
           >
-            {copiedLink ? (
-              <>
-                <Check className="w-3.5 h-3.5 text-sage shrink-0" />
-                <span>Copied!</span>
-              </>
-            ) : (
-              <>
-                <Share2 className="w-3.5 h-3.5 shrink-0" />
-                <span>Share</span>
-              </>
-            )}
+            {copiedLink ? <Check className="w-3.5 h-3.5 text-sage shrink-0" /> : <Share2 className="w-3.5 h-3.5 shrink-0" />}
+            <span>{copiedLink ? 'Copied!' : 'Share'}</span>
           </button>
 
-          {/* Run Button */}
           <button
- onClick={onRunSimulation}
- disabled={isRunning}
- className={`flex items-center gap-1.5 px-3.5 xl:px-4 py-2.5 rounded-lg text-sm font-bold whitespace-nowrap shrink-0 transition active:scale-95 disabled:opacity-50 ${theme.accentClass}`}
+            onClick={onRunSimulation}
+            disabled={isRunning}
+            className={`flex items-center gap-1 px-3 py-2 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 transition active:scale-95 disabled:opacity-50 ${theme.accentClass}`}
           >
             {isRunning ? (
               <>
-                <div className="w-3.5 h-3.5 border-2 border-current border-t-transparent rounded-full animate-spin shrink-0" />
-                <span>Simulating...</span>
+                <div className="w-3 h-3 border-2 border-current border-t-transparent rounded-full animate-spin shrink-0" />
+                <span>Running</span>
               </>
             ) : (
               <>
-                <Play className="w-3.5 h-3.5 fill-current shrink-0" />
+                <Play className="w-3 h-3 fill-current shrink-0" />
                 <span>Run</span>
               </>
             )}
           </button>
 
-          {/* Export Button */}
           <button
- onClick={onOpenExport}
- disabled={!hasOutput}
- className={`flex items-center gap-1.5 px-3 xl:px-3.5 py-2.5 rounded-lg text-sm font-semibold border whitespace-nowrap shrink-0 transition disabled:opacity-40 ${theme.buttonClass}`}
+            onClick={onOpenExport}
+            disabled={!hasOutput}
+            className={`flex items-center gap-1 px-2.5 py-2 rounded-lg text-xs font-semibold border whitespace-nowrap shrink-0 transition disabled:opacity-40 ${theme.buttonClass}`}
           >
-            <Download className="w-3.5 h-3.5 shrink-0" />
+            <Download className="w-3 h-3 shrink-0" />
             <span>Download ZIP</span>
           </button>
 
-          {/* Light / Dark Mode Toggle (Far Right) */}
           <button
- onClick={onToggleThemeMode}
- className={`p-2.5 rounded-lg border whitespace-nowrap shrink-0 transition ${theme.buttonClass}`}
- title={`Switch to ${theme.mode === 'light' ? 'Dark' : 'Light'} Mode`}
- aria-label={`Switch to ${theme.mode === 'light' ? 'Dark' : 'Light'} Mode`}
+            onClick={onToggleThemeMode}
+            className={`p-2 rounded-lg border whitespace-nowrap shrink-0 transition ${theme.buttonClass}`}
+            title={`Switch to ${theme.mode === 'light' ? 'Dark' : 'Light'} Mode`}
+            aria-label={`Switch to ${theme.mode === 'light' ? 'Dark' : 'Light'} Mode`}
           >
-            {theme.mode === 'light' ? (
-              <Moon className="w-4 h-4 text-muted" />
-            ) : (
-              <Sun className="w-4 h-4 text-earth" />
-            )}
+            {theme.mode === 'light' ? <Moon className="w-3.5 h-3.5 text-muted" /> : <Sun className="w-3.5 h-3.5 text-earth" />}
           </button>
         </div>
       </div>
