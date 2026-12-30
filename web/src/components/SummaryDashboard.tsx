@@ -284,7 +284,7 @@ export const SummaryDashboard: React.FC<SummaryDashboardProps> = ({
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Gross Revenue */}
         <div className={`p-5 border ${theme.borderClass} ${theme.cardClass} flex flex-col justify-between`}>
-          <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider mb-2 opacity-70">
+          <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider mb-2 text-muted">
             <span>Total Revenue</span>
             <DollarSign className="w-4 h-4 opacity-80" />
           </div>
@@ -303,7 +303,7 @@ export const SummaryDashboard: React.FC<SummaryDashboardProps> = ({
 
         {/* Completed Orders */}
         <div className={`p-5 border ${theme.borderClass} ${theme.cardClass} flex flex-col justify-between`}>
-          <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider mb-2 opacity-70">
+          <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider mb-2 text-muted">
             <span>Completed Orders</span>
             <ShoppingCart className="w-4 h-4 opacity-80" />
           </div>
@@ -324,7 +324,7 @@ export const SummaryDashboard: React.FC<SummaryDashboardProps> = ({
 
         {/* Funnel Conversion */}
         <div className={`p-5 border ${theme.borderClass} ${theme.cardClass} flex flex-col justify-between`}>
-          <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider mb-2 opacity-70">
+          <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider mb-2 text-muted">
             <span>Funnel Conversion</span>
             <Percent className="w-4 h-4 opacity-80" />
           </div>
@@ -345,7 +345,7 @@ export const SummaryDashboard: React.FC<SummaryDashboardProps> = ({
 
         {/* Average Order Value */}
         <div className={`p-5 border ${theme.borderClass} ${theme.cardClass} flex flex-col justify-between`}>
-          <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider mb-2 opacity-70">
+          <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider mb-2 text-muted">
             <span>Average Order Value</span>
             <TrendingUp className="w-4 h-4 opacity-80" />
           </div>
@@ -521,7 +521,7 @@ export const SummaryDashboard: React.FC<SummaryDashboardProps> = ({
                 <h3 className="text-xs font-bold uppercase tracking-wider">Revenue Variance (&Delta; Current &minus; Baseline)</h3>
                 <p className={`text-xs ${theme.mutedClass}`}>Highlights exact {interval} periods above or below baseline</p>
               </div>
-              <span className="text-[11px] font-mono opacity-75 capitalize">{interval} delta</span>
+              <span className="text-[11px] font-mono text-muted capitalize">{interval} delta</span>
             </div>
             <div className="h-64 w-full">
               <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={256}>
@@ -546,7 +546,7 @@ export const SummaryDashboard: React.FC<SummaryDashboardProps> = ({
                             {row.diffPct !== null ? ` (${row.diffRevenue >= 0 ? '+' : ''}${row.diffPct.toFixed(1)}%)` : ''}
                           </div>
                           <div>&Delta; Orders: {ordSign}{row.diffTransactions}</div>
-                          <div className="opacity-70">Current {formatIDR(row.revenue)} vs Base {formatIDR(row.baselineRevenue)}</div>
+                          <div className="text-muted">Current {formatIDR(row.revenue)} vs Base {formatIDR(row.baselineRevenue)}</div>
                         </div>
                       );
                     }}
@@ -591,7 +591,7 @@ export const SummaryDashboard: React.FC<SummaryDashboardProps> = ({
                     <tr key={cat.category} className="hover:bg-black/5 dark:hover:bg-white/5">
                       <td className="py-2 px-2 font-medium capitalize">{cat.category}</td>
                       <td className="py-2 px-2 text-right font-mono">{formatIDR(cat.current)}</td>
-                      <td className="py-2 px-2 text-right font-mono opacity-70">{formatIDR(cat.baseline)}</td>
+                      <td className="py-2 px-2 text-right font-mono text-muted">{formatIDR(cat.baseline)}</td>
                       <td
  className={`py-2 px-2 text-right font-mono font-semibold ${
  cat.diff === 0
@@ -709,7 +709,7 @@ export const SummaryDashboard: React.FC<SummaryDashboardProps> = ({
             <tbody className="divide-y divide-inherit/40">
               {summary.top_products.map(([prod, qty, rev], idx) => (
                 <tr key={prod} className="hover:bg-black/5 dark:hover:bg-white/5">
-                  <td className="py-2.5 px-3 font-mono font-bold opacity-70">#{idx + 1}</td>
+                  <td className="py-2.5 px-3 font-mono font-bold text-muted">#{idx + 1}</td>
                   <td className="py-2.5 px-3 font-medium capitalize">{prod}</td>
                   <td className="py-2.5 px-3 text-right font-mono opacity-80">{qty.toLocaleString()}</td>
                   <td className="py-2.5 px-3 text-right font-mono font-bold">{formatIDR(rev)}</td>

@@ -142,7 +142,7 @@ export const PersonasPanel: React.FC<PersonasPanelProps> = ({
 
  return (
     <div className="space-y-4">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <div className="gl-section-heading">
         <div className="flex items-center gap-2">
           <Users className="w-4 h-4 text-sage shrink-0" />
           <p className={`text-xs ${theme.mutedClass}`}>
@@ -321,7 +321,7 @@ export const PersonasPanel: React.FC<PersonasPanelProps> = ({
  const weight = persona.category_weight?.[cat] ?? 1.0;
  const bias = persona.quantity_bias?.[cat] ?? 1.0;
  return (
-                          <div key={cat} className="flex items-center justify-between gap-1.5 text-[10px] py-0.5">
+                          <div key={cat} className="gl-field-row text-[10px] py-0.5">
                             <span className="truncate capitalize flex-1">{cat.replace(/_/g, ' ')}</span>
                             <div className="flex items-center gap-1 shrink-0">
                               <input
@@ -380,7 +380,7 @@ export const PersonasPanel: React.FC<PersonasPanelProps> = ({
                         {subcatsInCat.map((subKey) => {
  const val = persona.subcategory_weight?.[subcatCatKey]?.[subKey];
  return (
-                            <label key={subKey} className="flex items-center justify-between gap-1 text-[10px]">
+                            <label key={subKey} className="gl-field-row text-[10px]">
                               <span className="truncate capitalize">{subKey.replace(/_/g, ' ')}</span>
                               <input
  type="number"
@@ -467,7 +467,7 @@ export const PersonasPanel: React.FC<PersonasPanelProps> = ({
                           {Object.entries(activeMap).map(([entryKey, weight]) => (
                             <div
  key={entryKey}
- className="flex items-center justify-between gap-1 text-[10px] rounded border border-inherit/60 px-1.5 py-1"
+ className="gl-field-row text-[10px] rounded border border-inherit/60 px-1.5 py-1"
                             >
                               <span className="truncate capitalize">{entryKey.replace(/_/g, ' ')}</span>
                               <div className="flex items-center gap-1 shrink-0">
@@ -522,7 +522,7 @@ export const PersonasPanel: React.FC<PersonasPanelProps> = ({
  parsedConfig.simulation?.visit_chance?.[day] ??
                           (day === 'saturday' || day === 'sunday' ? 0.08 : 0.05);
  return (
-                          <label key={day} className="flex items-center justify-between gap-1 text-[10px]">
+                          <label key={day} className="gl-field-row text-[10px]">
                             <span className="capitalize">{day.slice(0, 3)}</span>
                             <input
  type="number"
@@ -547,7 +547,7 @@ export const PersonasPanel: React.FC<PersonasPanelProps> = ({
                     </span>
                     <div className="grid grid-cols-3 sm:grid-cols-4 gap-1.5">
                       {MONTHS.map((m) => (
-                        <label key={m} className="flex items-center justify-between gap-1 text-[10px]">
+                        <label key={m} className="gl-field-row text-[10px]">
                           <span className="capitalize">{m.slice(0, 3)}</span>
                           <input
  type="number"
@@ -584,7 +584,7 @@ export const PersonasPanel: React.FC<PersonasPanelProps> = ({
  parsedConfig.funnel?.[step.key]?.conversion_rate ??
  step.fallback;
  return (
-                          <label key={step.key} className="flex items-center justify-between gap-1 text-[10px]">
+                          <label key={step.key} className="gl-field-row text-[10px]">
                             <span>{step.label}</span>
                             <input
  type="number"

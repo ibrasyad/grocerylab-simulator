@@ -284,7 +284,7 @@ export function App() {
       />
 
       {/* Main Content Area */}
-      <main className="flex-1 max-w-7xl w-full mx-auto p-6 space-y-6">
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 py-4 sm:px-6 sm:py-6 space-y-5 sm:space-y-6">
         {/* Inline Error Banner */}
         {simError && (
           <div className="p-3.5 rounded-xl border border-danger/40 bg-danger/10 text-danger flex items-center justify-between gap-3 text-xs">

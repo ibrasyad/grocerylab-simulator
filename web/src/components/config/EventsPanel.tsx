@@ -128,7 +128,7 @@ export const EventsPanel: React.FC<EventsPanelProps> = ({
 
  return (
     <div className="space-y-3 text-xs">
-      <div className="flex items-center justify-between flex-wrap gap-2">
+      <div className="gl-section-heading">
         <div className="flex items-center gap-2">
           <Megaphone className="w-4 h-4 text-sage shrink-0" />
           <p className={theme.mutedClass}>
@@ -267,7 +267,7 @@ export const EventsPanel: React.FC<EventsPanelProps> = ({
                   <div>
                     <div className="flex items-center justify-between mb-0.5">
                       <label className={`text-[10px] ${theme.mutedClass}`}>End Date</label>
-                      <label className="flex items-center gap-1 text-[9px] cursor-pointer">
+                      <label className="flex items-center gap-1 text-[10px] cursor-pointer whitespace-nowrap">
                         <input
  type="checkbox"
  checked={isPermanentDate}
@@ -303,7 +303,7 @@ export const EventsPanel: React.FC<EventsPanelProps> = ({
  Overall Multipliers
                 </span>
                 <div className="grid grid-cols-3 gap-2">
-                  <div className="flex items-center justify-between gap-1">
+                  <div className="gl-field-row">
                     <span className="text-[10px]">Visit</span>
                     <input
  type="number"
@@ -314,7 +314,7 @@ export const EventsPanel: React.FC<EventsPanelProps> = ({
  className={`w-12 text-right rounded px-1 py-0.5 font-mono tabular-nums border ${theme.inputClass}`}
                     />
                   </div>
-                  <div className="flex items-center justify-between gap-1">
+                  <div className="gl-field-row">
                     <span className="text-[10px]">New</span>
                     <input
  type="number"
@@ -325,7 +325,7 @@ export const EventsPanel: React.FC<EventsPanelProps> = ({
  className={`w-12 text-right rounded px-1 py-0.5 font-mono tabular-nums border ${theme.inputClass}`}
                     />
                   </div>
-                  <div className="flex items-center justify-between gap-1">
+                  <div className="gl-field-row">
                     <span className="text-[10px]">Conv</span>
                     <input
  type="number"
@@ -362,7 +362,7 @@ export const EventsPanel: React.FC<EventsPanelProps> = ({
                           <span className="text-[10px] capitalize font-semibold">Profile: {prof}</span>
                           <div className="grid grid-cols-2 gap-2">
                             {(['visit', 'new_user'] as const).map((metric) => (
-                              <label key={metric} className="flex items-center justify-between gap-1 text-[10px]">
+                              <label key={metric} className="gl-field-row text-[10px]">
                                 <span>{metric === 'new_user' ? 'New user' : 'Visit'}</span>
                                 <input
  type="number"
@@ -380,7 +380,7 @@ export const EventsPanel: React.FC<EventsPanelProps> = ({
                           </div>
                           <div className="grid grid-cols-2 gap-2">
                             {FUNNEL_STEPS.slice(0, -1).map((step) => (
-                              <label key={step} className="flex items-center justify-between gap-1 text-[10px]">
+                              <label key={step} className="gl-field-row text-[10px]">
                                 <span className="truncate">{step.replace(/_/g, ' ')}</span>
                                 <input
  type="number"
@@ -412,7 +412,7 @@ export const EventsPanel: React.FC<EventsPanelProps> = ({
                               <span className="text-[10px] capitalize font-semibold">{pKey.replace(/_/g, ' ')}</span>
                               <div className="grid grid-cols-2 gap-2">
                                 {(['visit', 'new_user'] as const).map((metric) => (
-                                  <label key={metric} className="flex items-center justify-between gap-1 text-[10px]">
+                                  <label key={metric} className="gl-field-row text-[10px]">
                                     <span>{metric === 'new_user' ? 'New user' : 'Visit'}</span>
                                     <input
  type="number"

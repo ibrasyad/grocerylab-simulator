@@ -161,7 +161,7 @@ export const ConfigEditor: React.FC<ConfigEditorProps> = ({
  LEVEL 1: GENERAL QUICK CONTROLS (Always Visible)
       ========================================================================= */}
       <div className={`p-6 border ${theme.borderClass} ${theme.cardClass} space-y-6`}>
-        <div className="flex items-center justify-between border-b pb-4 border-inherit gap-3 flex-wrap">
+        <div className="gl-section-heading border-b pb-4 border-inherit">
           <div>
             <div className="flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-sage" />
@@ -222,7 +222,7 @@ export const ConfigEditor: React.FC<ConfigEditorProps> = ({
 
             {/* Random Seed */}
             <div>
-              <div className="flex items-center justify-between mb-1">
+              <div className="gl-section-heading mb-1">
                 <label className={`text-[11px] ${theme.mutedClass}`}>Random Seed (Reproducibility)</label>
                 <button
  onClick={rollRandomSeed}
@@ -265,7 +265,7 @@ export const ConfigEditor: React.FC<ConfigEditorProps> = ({
               },
             ].map((item) => (
               <div key={item.key}>
-                <div className="flex justify-between items-center text-xs mb-1">
+                <div className="gl-field-row text-xs mb-1">
                   <span className={theme.mutedClass}>{item.label}</span>
                   <div className="flex items-center gap-1">
                     <input
@@ -309,7 +309,7 @@ export const ConfigEditor: React.FC<ConfigEditorProps> = ({
 
             {/* Price Variation */}
             <div>
-              <div className="flex justify-between items-center text-xs mb-1">
+              <div className="gl-field-row text-xs mb-1">
                 <span className={theme.mutedClass}>Price Variation (Std Dev)</span>
                 <input
  type="number"
@@ -337,7 +337,7 @@ export const ConfigEditor: React.FC<ConfigEditorProps> = ({
 
             {/* Reactivation Probability */}
             <div>
-              <div className="flex justify-between items-center text-xs mb-1">
+              <div className="gl-field-row text-xs mb-1">
                 <span className={theme.mutedClass}>Lapsed Reactivation Chance</span>
                 <input
  type="number"
@@ -365,7 +365,7 @@ export const ConfigEditor: React.FC<ConfigEditorProps> = ({
 
             {/* Monthly Volume Noise Multiplier */}
             <div>
-              <div className="flex justify-between items-center text-xs mb-1">
+              <div className="gl-field-row text-xs mb-1">
                 <span className={theme.mutedClass}>Daily Volume Volatility (Mult)</span>
                 <input
  type="number"
@@ -427,7 +427,7 @@ export const ConfigEditor: React.FC<ConfigEditorProps> = ({
       {showAdvanced && (
         <div className={`p-6 border ${theme.borderClass} ${theme.cardClass} space-y-6 animate-in fade-in duration-200`}>
           {/* Sub-Navigation for Advanced Engine Tabs */}
-          <div className="flex items-center justify-between border-b pb-3 border-inherit flex-wrap gap-2">
+          <div className="gl-section-heading border-b pb-3 border-inherit">
             <div className="flex items-center gap-2">
               <Layers className="w-4 h-4 text-sage" />
               <h3 className="text-sm font-bold uppercase tracking-wider">Comprehensive Engine Spec</h3>
@@ -510,7 +510,7 @@ export const ConfigEditor: React.FC<ConfigEditorProps> = ({
  return (
                       <label
  key={step.key}
- className="flex items-center justify-between gap-2 p-2.5 rounded border border-inherit/60"
+ className="gl-field-row gap-2 p-2.5 rounded border border-inherit/60"
                       >
                         <span className={theme.mutedClass}>{step.label}</span>
                         <input
@@ -551,7 +551,7 @@ export const ConfigEditor: React.FC<ConfigEditorProps> = ({
                           {step.replace(/_/g, ' ')}
                         </span>
                         <div className="space-y-1.5">
-                          <div className="flex justify-between items-center">
+                          <div className="gl-field-row">
                             <span className={theme.mutedClass}>Min Secs:</span>
                             <input
  type="number"
@@ -561,7 +561,7 @@ export const ConfigEditor: React.FC<ConfigEditorProps> = ({
  className={`w-16 text-right rounded px-1.5 py-0.5 font-mono tabular-nums border ${theme.inputClass}`}
                             />
                           </div>
-                          <div className="flex justify-between items-center">
+                          <div className="gl-field-row">
                             <span className={theme.mutedClass}>Avg Secs:</span>
                             <input
  type="number"
@@ -571,7 +571,7 @@ export const ConfigEditor: React.FC<ConfigEditorProps> = ({
  className={`w-16 text-right rounded px-1.5 py-0.5 font-mono tabular-nums border ${theme.inputClass}`}
                             />
                           </div>
-                          <div className="flex justify-between items-center">
+                          <div className="gl-field-row">
                             <span className={theme.mutedClass}>Max Secs:</span>
                             <input
  type="number"
@@ -620,7 +620,7 @@ export const ConfigEditor: React.FC<ConfigEditorProps> = ({
                             {step.replace(/_/g, ' ')}
                           </span>
                           {(['min_duration', 'avg_duration', 'max_duration'] as const).map((field) => (
-                            <div key={field} className="flex justify-between items-center gap-1">
+                            <div key={field} className="gl-field-row">
                               <span className={theme.mutedClass}>
                                 {field === 'min_duration' ? 'Min' : field === 'avg_duration' ? 'Avg' : 'Max'} Secs:
                               </span>
@@ -659,7 +659,7 @@ export const ConfigEditor: React.FC<ConfigEditorProps> = ({
                             {(['weight', 'avg', 'min', 'max'] as const).map((field) => {
  const value = field === 'weight' ? peak.weight : peak.hour?.[field];
  return (
-                                <label key={field} className={`flex items-center justify-between gap-2 ${theme.mutedClass}`}>
+                                <label key={field} className={`gl-field-row gap-2 ${theme.mutedClass}`}>
                                   <span>{field === 'avg' ? 'Avg hour' : field === 'min' ? 'Min hour' : field === 'max' ? 'Max hour' : 'Weight'}</span>
                                   <input
  type="number"
@@ -695,7 +695,7 @@ export const ConfigEditor: React.FC<ConfigEditorProps> = ({
 
               {/* Peak visit hours */}
               <div className="space-y-3 pt-4 border-t border-inherit">
-                <div className="flex items-center justify-between flex-wrap gap-2">
+                <div className="gl-section-heading">
                   <div className="flex items-center gap-2">
                     <Zap className="w-4 h-4 text-sage" />
                     <div>
@@ -718,7 +718,7 @@ export const ConfigEditor: React.FC<ConfigEditorProps> = ({
  const hour = peak?.hour || { min: 0, max: 23, avg: 12 };
  return (
                       <div key={peakKey} className="p-3 rounded border border-inherit bg-black/5 dark:bg-white/5 space-y-2">
-                        <div className="flex items-center justify-between">
+                        <div className="gl-section-heading">
                           <span className="font-bold uppercase tracking-wider text-sage">
                             {peakKey}
                           </span>
@@ -793,7 +793,7 @@ export const ConfigEditor: React.FC<ConfigEditorProps> = ({
                   <span className="font-bold uppercase tracking-wider block text-sage">
  Funnel Noise
                   </span>
-                  <div className="flex justify-between items-center">
+                  <div className="gl-field-row">
                     <span className={theme.mutedClass}>Multiplier:</span>
                     <input
  type="number"
@@ -804,7 +804,7 @@ export const ConfigEditor: React.FC<ConfigEditorProps> = ({
  className={`w-16 text-right rounded px-1.5 py-0.5 font-mono tabular-nums border ${theme.inputClass}`}
                     />
                   </div>
-                  <div className="flex justify-between items-center">
+                  <div className="gl-field-row">
                     <span className={theme.mutedClass}>Distribution:</span>
                     <select
  value={parsedConfig.funnel?.funnel_noise?.distribution ?? 'lognormal'}
@@ -824,7 +824,7 @@ export const ConfigEditor: React.FC<ConfigEditorProps> = ({
                   <span className="font-bold uppercase tracking-wider block text-sage">
  Reactivation
                   </span>
-                  <div className="flex justify-between items-center">
+                  <div className="gl-field-row">
                     <span className={theme.mutedClass}>Lapsed Return Chance:</span>
                     <input
  type="number"

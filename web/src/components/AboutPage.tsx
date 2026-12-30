@@ -140,7 +140,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ theme, onNavigateTab }) =>
 
       {/* Interactive Data Dictionary (5 Exported Tables) */}
       <section className={`p-6 border ${theme.borderClass} ${theme.cardClass} space-y-4`}>
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="gl-section-heading">
           <div className="flex items-center gap-2">
             <Database className="w-4 h-4 text-sage" />
             <div>
@@ -168,7 +168,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ theme, onNavigateTab }) =>
           <div className={`pt-3 border-t ${theme.borderClass} space-y-3`}>
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
               <span className="font-semibold">{activeSchema.description}</span>
-              <span className={`font-mono text-[11px] ${theme.mutedClass}`}>
+              <span className={`font-mono text-xs ${theme.mutedClass}`}>
  Grain: {activeSchema.grain}
               </span>
             </div>
@@ -199,7 +199,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ theme, onNavigateTab }) =>
 
       {/* Interactive Simulation Lever Glossary */}
       <section className={`p-6 border ${theme.borderClass} ${theme.cardClass} space-y-4`}>
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="gl-section-heading">
           <div className="flex items-center gap-2">
             <BookOpen className="w-4 h-4 text-sage" />
             <div>
