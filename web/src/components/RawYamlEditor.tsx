@@ -55,7 +55,7 @@ export const RawYamlEditor: React.FC<RawYamlEditorProps> = ({
           </span>
         </div>
 
-        <div className="flex items-center gap-2 flex-wrap">
+        <div className="flex items-center gap-2 flex-wrap" role="status" aria-live="polite">
           {parseError ? (
             <div className="flex items-center gap-1.5 text-xs text-danger font-medium">
               <AlertCircle className="w-3.5 h-3.5" />
@@ -105,7 +105,7 @@ export const RawYamlEditor: React.FC<RawYamlEditorProps> = ({
       </div>
 
       {parseError && (
-        <div className="bg-danger/10 border-b border-danger/20 px-4 py-2 text-xs text-danger font-mono">
+        <div role="alert" className="bg-danger/10 border-b border-danger/20 px-4 py-2 text-xs text-danger font-mono">
           {parseError}
         </div>
       )}
