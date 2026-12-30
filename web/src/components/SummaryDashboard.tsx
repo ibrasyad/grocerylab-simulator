@@ -380,8 +380,8 @@ export const SummaryDashboard: React.FC<SummaryDashboardProps> = ({
             <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={256}>
               <BarChart data={funnelData} margin={{ top: 10, right: 10, left: -10, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke={theme.chartGridColor} vertical={false} />
-                <XAxis dataKey="stage" tick={{ fill: theme.chartTickColor, fontSize: 10 }} />
-                <YAxis tick={{ fill: theme.chartTickColor, fontSize: 10 }} />
+                <XAxis dataKey="stage" tick={{ fill: theme.chartTickColor, fontSize: 12 }} />
+                <YAxis tick={{ fill: theme.chartTickColor, fontSize: 12 }} />
                 <Tooltip
  content={({ active, payload, label }) => {
  if (!active || !payload?.length) return null;
@@ -406,7 +406,7 @@ export const SummaryDashboard: React.FC<SummaryDashboardProps> = ({
                     );
                   }}
                 />
-                <Legend wrapperStyle={{ fontSize: '11px' }} />
+                <Legend wrapperStyle={{ fontSize: '12px' }} />
                 <Bar dataKey="sessions" name="Current" fill={theme.chartBarColor} radius={[4, 4, 0, 0]} />
                 {baselineSummary && (
                   <Bar dataKey="baselineSessions" name={`Baseline (${baselineDays}d)`} fill={baselineLineColor} opacity={0.45} radius={[4, 4, 0, 0]} />
@@ -466,8 +466,8 @@ export const SummaryDashboard: React.FC<SummaryDashboardProps> = ({
             <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={256}>
               <LineChart data={aggregatedComparisonData} margin={{ top: 10, right: 10, left: 10, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke={theme.chartGridColor} />
-                <XAxis dataKey="label" tick={{ fill: theme.chartTickColor, fontSize: 9 }} />
-                <YAxis tick={{ fill: theme.chartTickColor, fontSize: 9 }} tickFormatter={formatCompactIDR} />
+                <XAxis dataKey="label" tick={{ fill: theme.chartTickColor, fontSize: 12 }} />
+                <YAxis tick={{ fill: theme.chartTickColor, fontSize: 12 }} tickFormatter={formatCompactIDR} />
                 <Tooltip
  content={({ active, payload, label }) => {
  if (!active || !payload?.length) return null;
@@ -492,7 +492,7 @@ export const SummaryDashboard: React.FC<SummaryDashboardProps> = ({
                     );
                   }}
                 />
-                <Legend wrapperStyle={{ fontSize: '11px' }} />
+                <Legend wrapperStyle={{ fontSize: '12px' }} />
                 <Line type="monotone" dataKey="revenue" name="Current" stroke={theme.chartLineColor} strokeWidth={2} dot={{ r: 2 }} />
                 {baselineSummary && (
                   <Line
@@ -527,8 +527,8 @@ export const SummaryDashboard: React.FC<SummaryDashboardProps> = ({
               <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={256}>
                 <BarChart data={aggregatedComparisonData} margin={{ top: 10, right: 10, left: 10, bottom: 0 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke={theme.chartGridColor} vertical={false} />
-                  <XAxis dataKey="label" tick={{ fill: theme.chartTickColor, fontSize: 9 }} />
-                  <YAxis tick={{ fill: theme.chartTickColor, fontSize: 9 }} tickFormatter={formatCompactIDR} />
+                  <XAxis dataKey="label" tick={{ fill: theme.chartTickColor, fontSize: 12 }} />
+                  <YAxis tick={{ fill: theme.chartTickColor, fontSize: 12 }} tickFormatter={formatCompactIDR} />
                   <ReferenceLine y={0} stroke={theme.chartTickColor} strokeWidth={1} />
                   <Tooltip
  content={({ active, payload, label }) => {
