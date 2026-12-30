@@ -160,15 +160,15 @@ export const ConfigEditor: React.FC<ConfigEditorProps> = ({
       {/* =========================================================================
  LEVEL 1: GENERAL QUICK CONTROLS (Always Visible)
       ========================================================================= */}
-      <div className={`p-6 border ${theme.borderClass} ${theme.cardClass} space-y-6`}>
+      <div className={`studio-overview-panel p-6 border ${theme.borderClass} ${theme.cardClass} space-y-6`}>
         <div className="gl-section-heading border-b pb-4 border-inherit">
           <div>
             <div className="flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-sage" />
-              <h2 className="text-sm font-bold uppercase tracking-wider">General Simulation Controls</h2>
+              <h2 className="text-sm font-bold uppercase tracking-wider">Simulation setup</h2>
             </div>
             <p className={`text-xs ${theme.mutedClass} mt-0.5`}>
- High-level parameters for quick scenario adjustments.
+ Set the time window, shopper behavior and reproducibility settings for this run.
             </p>
           </div>
           <span className="text-xs font-mono tabular-nums font-semibold opacity-80">
@@ -408,13 +408,13 @@ export const ConfigEditor: React.FC<ConfigEditorProps> = ({
         <div className="pt-2 flex justify-center">
           <button
  onClick={() => setShowAdvanced(!showAdvanced)}
- className={`flex items-center gap-2 px-4 py-2 rounded text-xs font-semibold border ${theme.buttonClass} transition`}
+ className={`studio-disclosure flex items-center gap-2 px-4 py-2 rounded text-xs font-semibold border ${theme.buttonClass} transition`} aria-expanded={showAdvanced}
           >
             <Sliders className="w-3.5 h-3.5" />
             <span>
               {showAdvanced
                 ? 'Hide Complete Engine Parameters'
-                : 'Show Complete Engine Parameters (Personas, Catalog, Seasonality, Events, Growth)'}
+                : 'Explore personas, catalog, seasonality, funnel, campaigns and growth'}
             </span>
             {showAdvanced ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
           </button>
@@ -425,15 +425,15 @@ export const ConfigEditor: React.FC<ConfigEditorProps> = ({
  LEVEL 2: COMPLETE ENGINE CONTROLS (Progressive Disclosure)
       ========================================================================= */}
       {showAdvanced && (
-        <div className={`p-6 border ${theme.borderClass} ${theme.cardClass} space-y-6 animate-in fade-in duration-200`}>
+        <div className={`studio-advanced-panel p-6 border ${theme.borderClass} ${theme.cardClass} space-y-6 animate-in fade-in duration-200`}>
           {/* Sub-Navigation for Advanced Engine Tabs */}
           <div className="gl-section-heading border-b pb-3 border-inherit">
             <div className="flex items-center gap-2">
               <Layers className="w-4 h-4 text-sage" />
-              <h3 className="text-sm font-bold uppercase tracking-wider">Comprehensive Engine Spec</h3>
+              <h3 className="text-sm font-bold uppercase tracking-wider">Advanced configuration</h3>
             </div>
 
-            <div className="flex items-center gap-1 bg-black/5 dark:bg-white/5 p-1 rounded border border-inherit text-xs flex-wrap">
+            <div className="studio-subnav flex items-center gap-1 bg-black/5 dark:bg-white/5 p-1 rounded border border-inherit text-xs flex-wrap">
               {(
                 [
                   { id: 'personas', label: `Customer Personas (${Object.keys(parsedConfig.personas || {}).length})` },
@@ -447,8 +447,8 @@ export const ConfigEditor: React.FC<ConfigEditorProps> = ({
                 <button
  key={tab.id}
  onClick={() => setActiveAdvancedTab(tab.id)}
- className={`px-3 py-1 font-medium rounded whitespace-nowrap transition ${
- activeAdvancedTab === tab.id ? theme.accentClass : 'opacity-70 hover:opacity-100'
+ className={`studio-subnav-link px-3 py-1 font-medium rounded whitespace-nowrap transition ${
+ activeAdvancedTab === tab.id ? 'is-active' : ''
                   }`}
                 >
                   {tab.label}
