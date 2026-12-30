@@ -22,7 +22,7 @@ type AppSection = 'studio' | 'dashboard' | 'yaml' | 'about';
 
 function getSectionFromHash(): AppSection {
   if (typeof window === 'undefined') return 'studio';
-  const section = window.location.hash.replace(/^#\\/?/, '');
+  const section = window.location.hash.replace(/^#\/?/, '');
   return section === 'analytics' ? 'dashboard'
     : section === 'yaml' || section === 'about' || section === 'studio' ? section
     : 'studio';
