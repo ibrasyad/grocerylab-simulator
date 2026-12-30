@@ -251,6 +251,26 @@ export function App() {
 
       {/* Main Content Area */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 py-4 sm:px-6 sm:py-6 space-y-5 sm:space-y-6">
+        {activeTab !== 'about' && (
+          <section className="page-intro">
+            <div className="page-intro-copy">
+              <p className="eyebrow"><span className="eyebrow-rule" /> Synthetic retail intelligence <span className="eyebrow-dot">/</span> Browser-native studio</p>
+              <h1>{activeTab === 'studio' ? 'Build a market worth exploring.' : activeTab === 'dashboard' ? 'Read the story in the numbers.' : 'Stay close to the source.'}</h1>
+              <p className="page-intro-description">
+                {activeTab === 'studio'
+                  ? 'Shape shopper behavior, product mix, and market conditions. Then run a reproducible grocery simulation in your browser.'
+                  : activeTab === 'dashboard'
+                    ? 'Explore revenue, conversion, and basket behavior against a matched baseline for the same simulation window.'
+                    : 'Inspect and edit the complete simulation configuration directly, with live validation before you run.'}
+              </p>
+            </div>
+            <div className="intro-index" aria-hidden="true">
+              <span>GROCERYLAB</span>
+              <strong>{activeTab === 'studio' ? '01' : activeTab === 'dashboard' ? '02' : '03'}</strong>
+              <span>FIELD NOTES · 2026</span>
+            </div>
+          </section>
+        )}
         {/* Inline Error Banner */}
         {simError && (
           <div className="p-3.5 rounded-xl border border-danger/40 bg-danger/10 text-danger flex items-center justify-between gap-3 text-xs">
