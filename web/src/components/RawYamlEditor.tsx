@@ -96,7 +96,7 @@ export const RawYamlEditor: React.FC<RawYamlEditorProps> = ({
               </button>
               <button
  type="button"
- onClick={() => setConfirmReset(false)
+ onClick={() => setConfirmReset(false)}
  className={`px-2 py-1 text-xs font-medium rounded border ${theme.buttonClass} transition`}
               >
  Cancel
@@ -105,7 +105,7 @@ export const RawYamlEditor: React.FC<RawYamlEditorProps> = ({
           ) : (
             <button
  type="button"
- onClick={() => setConfirmReset(true)
+ onClick={() => setConfirmReset(true)}
  className={`flex items-center gap-1 px-2.5 py-1 text-xs font-medium rounded border ${theme.buttonClass} transition`}
  title="Reset to default YAML"
             >
