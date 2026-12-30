@@ -249,7 +249,7 @@ export function App() {
       />
 
       {/* Main Content Area */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 py-4 sm:px-6 sm:py-6 space-y-5 sm:space-y-6">
+      <main className="app-main flex-1 max-w-7xl w-full mx-auto px-4 py-4 sm:px-6 sm:py-6 space-y-5 sm:space-y-6">
         {activeTab !== 'about' && (
           <section className="page-intro">
             <div className="page-intro-copy">
@@ -272,7 +272,7 @@ export function App() {
         )}
         {/* Inline Error Banner */}
         {simError && (
-          <div className="p-3.5 rounded-xl border border-danger/40 bg-danger/10 text-danger flex items-center justify-between gap-3 text-xs">
+          <div className="simulation-error-banner p-3.5 rounded-xl border border-danger/40 bg-danger/10 text-danger flex items-center justify-between gap-3 text-xs" role="alert">
             <div className="flex items-center gap-2">
               <AlertCircle className="w-4 h-4 shrink-0" />
               <span className="font-medium">{simError}</span>
@@ -311,23 +311,23 @@ export function App() {
 
             {/* Quick Teaser Box for Dashboard */}
             {output && (
-              <div
- onClick={() => setActiveTab('dashboard')}
- className={`p-4 border ${theme.borderClass} ${theme.cardClass} flex items-center justify-between cursor-pointer hover:border-sage transition`}
+              <button
+                type="button"
+                onClick={() => setActiveTab('dashboard')}
+                className={`latest-run-card p-4 border ${theme.borderClass} ${theme.cardClass} flex items-center justify-between text-left`}
+                aria-label="Open dashboard for the latest completed simulation"
               >
-                <div className="flex items-center gap-3">
-                  <BarChart2 className="w-5 h-5 text-sage" />
-                  <div>
-                    <div className="text-xs font-bold uppercase tracking-wider">Latest Simulation Ready</div>
-                    <div className={`text-[11px] ${theme.mutedClass}`}>
-                      {output.transactions.length.toLocaleString()} completed transactions &bull;{' '}
-                      {output.funnel.length.toLocaleString()} customer journey sessions &bull;{' '}
-                      {activeHorizonDays}-day horizon
-                    </div>
-                  </div>
-                </div>
-                <span className="text-xs font-semibold">View Full Dashboard &rarr;</span>
-              </div>
+                <span className="latest-run-icon"><BarChart2 className="w-5 h-5 text-sage" /></span>
+                <span className="latest-run-copy">
+                  <span className="latest-run-title">Latest simulation ready</span>
+                  <span className={`latest-run-meta ${theme.mutedClass}`}>
+                    {output.transactions.length.toLocaleString()} completed transactions <span aria-hidden="true">/</span>{' '}
+                    {output.funnel.length.toLocaleString()} customer journey sessions <span aria-hidden="true">/</span>{' '}
+                    {activeHorizonDays}-day horizon
+                  </span>
+                </span>
+                <span className="latest-run-action">Explore results <span aria-hidden="true">↗</span></span>
+              </button>
             )}
           </div>
         )}
@@ -335,7 +335,7 @@ export function App() {
         {/* Tab 2: Dedicated Full Analytics Dashboard */}
         {activeTab === 'dashboard' && (
           <div className="space-y-6 animate-in fade-in duration-150">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b pb-3 border-inherit">
+            <div className="dashboard-page-heading flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b pb-3 border-inherit">
               <div>
                 <h2 className="text-sm font-bold uppercase tracking-wider">
  Analytics & {activeHorizonDays}-Day Baseline Diff
@@ -361,7 +361,7 @@ export function App() {
  theme={theme}
               />
             ) : (
-              <div className={`h-64 border border-dashed ${theme.borderClass} rounded-xl flex items-center justify-center text-xs opacity-50`}>
+              <div className={`dashboard-empty-state h-64 border border-dashed ${theme.borderClass} rounded-xl flex items-center justify-center text-xs opacity-50`} role="status">
  Click "Run" to execute simulation and render charts.
               </div>
             )}
