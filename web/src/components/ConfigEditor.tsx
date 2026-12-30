@@ -936,8 +936,8 @@ export const ConfigEditor: React.FC<ConfigEditorProps> = ({
                 <h4 className="text-[11px] font-bold uppercase tracking-wider">Base Overall Multipliers</h4>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                   {(['new_user', 'visit', 'conversion'] as const).map((metric) => (
-                    <label key={metric} className="flex items-center gap-3 rounded-lg border border-inherit bg-black/5 dark:bg-white/5 px-3 py-2 min-w-0">
-                      <span className={`text-[11px] capitalize flex-1 min-w-0 ${theme.mutedClass}`}>
+                    <label key={metric} className="inline-flex w-fit max-w-full items-center gap-3 rounded-lg border border-inherit bg-black/5 dark:bg-white/5 px-3 py-2">
+                      <span className={`text-[11px] capitalize ${theme.mutedClass}`}>
                         {metric.replace('_', ' ')}
                       </span>
                       <input
@@ -966,7 +966,7 @@ export const ConfigEditor: React.FC<ConfigEditorProps> = ({
                         <span className="font-bold text-xs capitalize text-sage">{prof}</span>
                         <div className="space-y-1.5">
                           <div className="flex items-center gap-2">
-                            <span className={`text-[11px] flex-1 min-w-0 ${theme.mutedClass}`}>New User Growth</span>
+                            <span className={`text-[11px] ${theme.mutedClass}`}>New User Growth</span>
                             <input
  type="number"
  step="0.01"
@@ -979,7 +979,7 @@ export const ConfigEditor: React.FC<ConfigEditorProps> = ({
                             />
                           </div>
                           <div className="flex items-center gap-2">
-                            <span className={`text-[11px] flex-1 min-w-0 ${theme.mutedClass}`}>Visit Engagement</span>
+                            <span className={`text-[11px] ${theme.mutedClass}`}>Visit Engagement</span>
                             <input
  type="number"
  step="0.01"
@@ -992,7 +992,7 @@ export const ConfigEditor: React.FC<ConfigEditorProps> = ({
                             />
                           </div>
                           <div className="flex items-center gap-2">
-                            <span className={`text-[11px] flex-1 min-w-0 ${theme.mutedClass}`}>Conversion</span>
+                            <span className={`text-[11px] ${theme.mutedClass}`}>Conversion</span>
                             <input
  type="number"
  step="0.01"
@@ -1052,7 +1052,7 @@ export const ConfigEditor: React.FC<ConfigEditorProps> = ({
                         <div className="space-y-1.5">
                           <span className={`block text-[10px] font-semibold uppercase ${theme.mutedClass}`}>Overall</span>
                           <div className="flex items-center gap-2">
-                            <span className="text-[10px] flex-1 min-w-0">New User</span>
+                            <span className="text-[10px] ">New User</span>
                             <input
  type="number"
  step="0.01"
@@ -1065,7 +1065,7 @@ export const ConfigEditor: React.FC<ConfigEditorProps> = ({
                             />
                           </div>
                           <div className="flex items-center gap-2">
-                            <span className="text-[10px] flex-1 min-w-0">Visit</span>
+                            <span className="text-[10px] ">Visit</span>
                             <input
  type="number"
  step="0.01"
@@ -1078,7 +1078,7 @@ export const ConfigEditor: React.FC<ConfigEditorProps> = ({
                             />
                           </div>
                           <div className="flex items-center gap-2">
-                            <span className="text-[10px] flex-1 min-w-0">Conversion</span>
+                            <span className="text-[10px] ">Conversion</span>
                             <input
  type="number"
  step="0.01"
@@ -1104,7 +1104,7 @@ export const ConfigEditor: React.FC<ConfigEditorProps> = ({
                                 {prof}
                               </span>
                               <div className="flex items-center gap-2">
-                                <span className="text-[10px] flex-1 min-w-0">New User</span>
+                                <span className="text-[10px] ">New User</span>
                                 <input
  type="number"
  step="0.01"
@@ -1120,7 +1120,7 @@ export const ConfigEditor: React.FC<ConfigEditorProps> = ({
                                 />
                               </div>
                               <div className="flex items-center gap-2">
-                                <span className="text-[10px] flex-1 min-w-0">Visit</span>
+                                <span className="text-[10px] ">Visit</span>
                                 <input
  type="number"
  step="0.01"
@@ -1136,7 +1136,7 @@ export const ConfigEditor: React.FC<ConfigEditorProps> = ({
                                 />
                               </div>
                               <div className="flex items-center gap-2">
-                                <span className="text-[10px] flex-1 min-w-0">Conversion</span>
+                                <span className="text-[10px] ">Conversion</span>
                                 <input
  type="number"
  step="0.01"
