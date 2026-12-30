@@ -223,6 +223,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({
  role="dialog"
  aria-modal="true"
  aria-labelledby="export-modal-title"
+ aria-describedby="export-modal-description"
     >
       <div
  className={`export-dialog border ${theme.borderClass} ${theme.cardClass} w-full max-w-xl shadow-2xl overflow-hidden flex flex-col`}
@@ -249,7 +250,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({
         {/* Body */}
         <div className="p-6 space-y-4">
           {downloadSuccess && (
-            <div className="p-3 bg-sage/10 border border-sage/20 text-sage rounded text-xs flex items-center gap-2">
+            <div className="p-3 bg-sage/10 border border-sage/20 text-sage rounded text-xs flex items-center gap-2" role="status" aria-live="polite">
               <CheckCircle2 className="w-4 h-4 shrink-0" />
               <span>Downloaded <strong>{downloadSuccess}</strong> successfully!</span>
             </div>
@@ -322,6 +323,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({
  onClick={() => triggerDownload(t.name, t.getter(), 'text/csv')}
  className={`p-1.5 rounded border ${theme.buttonClass} transition`}
  title={`Download ${t.name}`}
+ aria-label={`Download ${t.name} CSV`}
                   >
                     <Download className="w-3.5 h-3.5" />
                   </button>
