@@ -186,8 +186,9 @@ export const ConfigEditor: React.FC<ConfigEditorProps> = ({
 
             <div className="grid grid-cols-2 gap-2">
               <div>
-                <label className={`text-[11px] block mb-1 ${theme.mutedClass}`}>Start Date</label>
+                <label htmlFor="simulation-start-date" className={`text-[11px] block mb-1 ${theme.mutedClass}`}>Start Date</label>
                 <input
+ id="simulation-start-date"
  type="date"
  value={startDateStr}
  onChange={(e) => updateField(['date', 'start_date'], e.target.value)}
@@ -195,8 +196,9 @@ export const ConfigEditor: React.FC<ConfigEditorProps> = ({
                 />
               </div>
               <div>
-                <label className={`text-[11px] block mb-1 ${theme.mutedClass}`}>End Date</label>
+                <label htmlFor="simulation-end-date" className={`text-[11px] block mb-1 ${theme.mutedClass}`}>End Date</label>
                 <input
+ id="simulation-end-date"
  type="date"
  value={endDateStr}
  onChange={(e) => updateField(['date', 'end_date'], e.target.value)}
@@ -208,7 +210,7 @@ export const ConfigEditor: React.FC<ConfigEditorProps> = ({
             {/* Quick Range Buttons */}
             <div className="flex items-center gap-1.5">
               {[7, 14, 30, 90, 180].map((d) => (
-                <button
+                <button type="button"
  key={d}
  onClick={() => setQuickDateRange(d)}
  className={`flex-1 py-1 text-[11px] font-mono tabular-nums rounded border ${theme.buttonClass} transition ${
@@ -224,7 +226,7 @@ export const ConfigEditor: React.FC<ConfigEditorProps> = ({
             <div>
               <div className="gl-section-heading mb-1">
                 <label className={`text-[11px] ${theme.mutedClass}`}>Random Seed (Reproducibility)</label>
-                <button
+                <button type="button"
  onClick={rollRandomSeed}
  className="flex items-center gap-1 text-[10px] opacity-70 hover:opacity-100"
                 >
@@ -285,6 +287,7 @@ export const ConfigEditor: React.FC<ConfigEditorProps> = ({
                 </div>
                 <input
  type="range"
+ aria-label={`${item.label} multiplier`}
  min="0.1"
  max="3.0"
  step="0.05"
@@ -326,6 +329,7 @@ export const ConfigEditor: React.FC<ConfigEditorProps> = ({
               </div>
               <input
  type="range"
+ aria-label="Price variation standard deviation"
  min="0"
  max="0.25"
  step="0.01"
@@ -354,6 +358,7 @@ export const ConfigEditor: React.FC<ConfigEditorProps> = ({
               </div>
               <input
  type="range"
+ aria-label="Lapsed reactivation chance"
  min="0"
  max="0.05"
  step="0.001"
@@ -384,6 +389,7 @@ export const ConfigEditor: React.FC<ConfigEditorProps> = ({
               </div>
               <input
  type="range"
+ aria-label="Daily volume volatility multiplier"
  min="1"
  max="2.0"
  step="0.01"
@@ -406,7 +412,7 @@ export const ConfigEditor: React.FC<ConfigEditorProps> = ({
 
         {/* Toggle Button to Open Complete / Advanced Engine Controls */}
         <div className="studio-advanced-toggle pt-2 flex justify-center">
-          <button
+          <button type="button"
  onClick={() => setShowAdvanced(!showAdvanced)}
  className={`studio-disclosure flex items-center gap-2 px-4 py-2 rounded text-xs font-semibold border ${theme.buttonClass} transition`} aria-expanded={showAdvanced}
           >
@@ -444,7 +450,7 @@ export const ConfigEditor: React.FC<ConfigEditorProps> = ({
                   { id: 'growth', label: 'Growth Models' },
                 ] as const
               ).map((tab) => (
-                <button
+                <button type="button"
  key={tab.id}
  onClick={() => setActiveAdvancedTab(tab.id)}
  className={`studio-subnav-link px-3 py-1 font-medium rounded whitespace-nowrap transition ${
@@ -705,7 +711,7 @@ export const ConfigEditor: React.FC<ConfigEditorProps> = ({
                       </p>
                     </div>
                   </div>
-                  <button
+                  <button type="button"
  onClick={addPeakHour}
  className={`flex items-center gap-1 px-2.5 py-1 rounded text-[11px] font-semibold border ${theme.buttonClass}`}
                   >
@@ -722,7 +728,7 @@ export const ConfigEditor: React.FC<ConfigEditorProps> = ({
                           <span className="font-bold uppercase tracking-wider text-sage">
                             {peakKey}
                           </span>
-                          <button
+                          <button type="button"
  onClick={() => removePeakHour(peakKey)}
  className="opacity-60 hover:opacity-100 hover:text-danger"
  title="Remove peak"
@@ -853,7 +859,7 @@ export const ConfigEditor: React.FC<ConfigEditorProps> = ({
  Engagement multiplier by days since the customer's last visit.
                     </p>
                   </div>
-                  <button
+                  <button type="button"
  onClick={() =>
  mutateConfig((cfg) => {
  cfg.simulation = cfg.simulation || {};
@@ -874,7 +880,7 @@ export const ConfigEditor: React.FC<ConfigEditorProps> = ({
                     <div key={idx} className="p-2 rounded border border-inherit bg-black/5 dark:bg-white/5 space-y-1">
                       <div className="flex items-center justify-between">
                         <span className={`text-[10px] ${theme.mutedClass}`}>Day {rule.days}</span>
-                        <button
+                        <button type="button"
  onClick={() =>
  mutateConfig((cfg) => {
  cfg.simulation.visit_decay.splice(idx, 1);
@@ -1023,7 +1029,7 @@ export const ConfigEditor: React.FC<ConfigEditorProps> = ({
  Multipliers applied per simulation year. <code>year_8_plus</code> is the long-term fallback.
                     </p>
                   </div>
-                  <button
+                  <button type="button"
  onClick={addGrowthYear}
  className={`flex items-center gap-1 px-2.5 py-1 rounded text-[11px] font-semibold border ${theme.buttonClass}`}
                   >
@@ -1038,7 +1044,7 @@ export const ConfigEditor: React.FC<ConfigEditorProps> = ({
                         <span className="font-bold text-xs uppercase tracking-wider text-sage">
                           {yearKey.replace(/_/g, ' ')}
                         </span>
-                        <button
+                        <button type="button"
  onClick={() => removeGrowthYear(yearKey)}
  className="opacity-60 hover:opacity-100 hover:text-danger"
  title="Remove year stage"
