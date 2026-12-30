@@ -101,7 +101,7 @@ export const Header: React.FC<HeaderProps> = ({
  role="tab"
  aria-selected={activeTab === 'about'}
  onClick={() => onChangeTab('about')}
- className={`flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 rounded-md text-xs font-semibold whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage transition ${
+ className={`flex items-center gap-1.5 px-3 xl:px-3.5 py-2.5 rounded-lg text-sm font-semibold whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage transition ${
  activeTab === 'about' ? theme.accentClass : 'opacity-70 hover:opacity-100'
               }`}
             >
