@@ -128,7 +128,7 @@ export const EventsPanel: React.FC<EventsPanelProps> = ({
 
  return (
     <div className="space-y-3 text-xs">
-      <div className="flex items-center justify-between flex-wrap gap-2">
+      <div className="gl-section-heading">
         <div className="flex items-center gap-2">
           <Megaphone className="w-4 h-4 text-sage shrink-0" />
           <p className={theme.mutedClass}>
@@ -267,7 +267,7 @@ export const EventsPanel: React.FC<EventsPanelProps> = ({
                   <div>
                     <div className="flex items-center justify-between mb-0.5">
                       <label className={`text-[10px] ${theme.mutedClass}`}>End Date</label>
-                      <label className="flex items-center gap-1 text-[9px] cursor-pointer">
+                      <label className="flex items-center gap-1 text-[10px] cursor-pointer whitespace-nowrap">
                         <input
  type="checkbox"
  checked={isPermanentDate}
