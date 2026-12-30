@@ -101,7 +101,7 @@ export const SeasonalityPanel: React.FC<SeasonalityPanelProps> = ({
           {MONTHS.map((m) => (
             <label
  key={m}
- className="flex items-center justify-between gap-2 p-2 rounded border border-inherit/60"
+ className="gl-field-row gap-2 p-2 rounded border border-inherit/60"
             >
               <span className="capitalize font-medium">{m.slice(0, 3)}</span>
               <input
@@ -138,7 +138,7 @@ export const SeasonalityPanel: React.FC<SeasonalityPanelProps> = ({
           {WEEKDAYS.map((day) => (
             <label
  key={day}
- className="flex items-center justify-between gap-1.5 p-2 rounded border border-inherit/60"
+ className="gl-field-row gap-1.5 p-2 rounded border border-inherit/60"
             >
               <span className="capitalize font-medium">{day.slice(0, 3)}</span>
               <input
@@ -170,7 +170,7 @@ export const SeasonalityPanel: React.FC<SeasonalityPanelProps> = ({
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <label className="flex items-center justify-between gap-2 p-2.5 rounded border border-inherit/60">
+          <label className="gl-field-row gap-2 p-2.5 rounded border border-inherit/60">
             <span className={theme.mutedClass}>Min Items / Basket</span>
             <input
  type="number"
@@ -184,7 +184,7 @@ export const SeasonalityPanel: React.FC<SeasonalityPanelProps> = ({
  className={`w-16 text-right rounded px-1.5 py-0.5 font-mono tabular-nums border ${theme.inputClass}`}
             />
           </label>
-          <label className="flex items-center justify-between gap-2 p-2.5 rounded border border-inherit/60">
+          <label className="gl-field-row gap-2 p-2.5 rounded border border-inherit/60">
             <span className={theme.mutedClass}>Max Items / Basket</span>
             <input
  type="number"
@@ -198,7 +198,7 @@ export const SeasonalityPanel: React.FC<SeasonalityPanelProps> = ({
  className={`w-16 text-right rounded px-1.5 py-0.5 font-mono tabular-nums border ${theme.inputClass}`}
             />
           </label>
-          <label className="flex items-center justify-between gap-2 p-2.5 rounded border border-inherit/60">
+          <label className="gl-field-row gap-2 p-2.5 rounded border border-inherit/60">
             <span className={theme.mutedClass}>Base Qty / Item (λ)</span>
             <input
  type="number"
