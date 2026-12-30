@@ -53,7 +53,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ theme, onNavigateTab }) =>
  const activeTrace = traceSteps[selectedTraceStep] || traceSteps[0];
 
  return (
-    <div className="space-y-8 max-w-5xl mx-auto">
+    <div className="about-page space-y-8 max-w-5xl mx-auto">
       {/* Hero / Story Introduction (Frontmatter from about.md) */}
       <section className={`p-6 md:p-8 border ${theme.borderClass} ${theme.cardClass} space-y-5`}>
         <div className={`text-xs font-mono ${theme.mutedClass} flex flex-wrap items-center gap-2`}>
