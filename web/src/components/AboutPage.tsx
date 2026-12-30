@@ -149,12 +149,10 @@ export const AboutPage: React.FC<AboutPageProps> = ({ theme, onNavigateTab }) =>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-1 p-1 rounded-lg border border-inherit bg-black/5 dark:bg-white/5" role="tablist" aria-label="Exported data tables">
+          <div className="flex flex-wrap items-center gap-1 p-1 rounded-lg border border-inherit bg-black/5 dark:bg-white/5" role="group" aria-label="Exported data tables">
             {(Object.keys(schemaTables) as SchemaTableKey[]).map((key) => (
               <button type="button"
- role="tab"
- aria-selected={selectedTable === key}
- aria-controls="about-schema-panel"
+ aria-pressed={selectedTable === key}
  key={key}
  onClick={() => setSelectedTable(key)}
  className={`px-2.5 py-1 rounded text-[11px] font-mono font-medium whitespace-nowrap transition ${
@@ -168,7 +166,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ theme, onNavigateTab }) =>
         </div>
 
         {activeSchema && (
-          <div id="about-schema-panel" role="tabpanel" tabIndex={0} aria-label={`${activeSchema.filename} schema`} className={`pt-3 border-t ${theme.borderClass} space-y-3`}>
+          <div aria-label={`${activeSchema.filename} schema`} className={`pt-3 border-t ${theme.borderClass} space-y-3`}>
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
               <span className="font-semibold">{activeSchema.description}</span>
               <span className={`font-mono text-xs ${theme.mutedClass}`}>
