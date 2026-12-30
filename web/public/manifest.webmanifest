@@ -4,8 +4,8 @@
   "description": "Simulate realistic grocery shoppers, multi-stage checkout funnels, and seasonal retail baskets in your browser, then export clean SQL-ready CSV datasets.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#F8FAFC",
-  "theme_color": "#059669",
+  "background_color": "#F7F5EF",
+  "theme_color": "#526B4A",
   "icons": [
     {
       "src": "/favicon.svg",
