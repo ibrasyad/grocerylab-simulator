@@ -138,7 +138,7 @@ export const CatalogPanel: React.FC<CatalogPanelProps> = ({
  return (
     <div className="space-y-4 text-xs">
       {/* Top Toolbar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <div className="gl-section-heading">
         <div className="flex items-center gap-2">
           <Package className="w-4 h-4 text-sage shrink-0" />
           <p className={theme.mutedClass}>
@@ -169,7 +169,7 @@ export const CatalogPanel: React.FC<CatalogPanelProps> = ({
       {/* Selected Category SKU & Product Inspector Drawer */}
       {activeCategory && (
         <div className={`p-4 rounded-lg border ${theme.borderClass} ${theme.cardClass} space-y-4`}>
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b pb-3 border-inherit">
+          <div className="gl-section-heading border-b pb-3 border-inherit">
             <div>
               <span className="font-bold text-sm uppercase tracking-wider text-sage">
                 {activeCategory.replace(/_/g, ' ')} — SKU &amp; Pricing Editor
@@ -425,7 +425,7 @@ export const CatalogPanel: React.FC<CatalogPanelProps> = ({
                 {Object.entries<any>(subcats || {}).map(([subcatKey, subcat]) => {
  const allowDup = duplicateRules[subcatKey] !== false;
  return (
-                    <div key={subcatKey} className="flex items-center justify-between text-[11px] py-0.5 gap-1">
+                    <div key={subcatKey} className="gl-field-row text-[11px] py-0.5">
                       <span className="truncate capitalize flex-1">{subcatKey.replace(/_/g, ' ')}</span>
                       <div className="flex items-center gap-1 shrink-0">
                         <button
