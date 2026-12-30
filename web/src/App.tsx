@@ -246,7 +246,6 @@ export function App() {
  hasOutput={output !== null}
  activeTab={activeTab}
  onChangeTab={setActiveTab}
- theme={theme}
       />
 
       {/* Main Content Area */}
