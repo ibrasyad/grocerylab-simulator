@@ -55,14 +55,14 @@ export const RawYamlEditor: React.FC<RawYamlEditorProps> = ({
           </span>
         </div>
 
-        <div className="flex items-center gap-2 flex-wrap" role="status" aria-live="polite">
+        <div className="flex items-center gap-2 flex-wrap">
           {parseError ? (
-            <div className="flex items-center gap-1.5 text-xs text-danger font-medium">
+            <div className="flex items-center gap-1.5 text-xs text-danger font-medium" role="status" aria-live="polite">
               <AlertCircle className="w-3.5 h-3.5" />
               <span>Config Validation Error</span>
             </div>
           ) : (
-            <span className="text-[11px] text-sage font-medium font-mono">
+            <span className="text-[11px] text-sage font-medium font-mono" role="status" aria-live="polite">
  Valid YAML Spec
             </span>
           )}
@@ -113,6 +113,7 @@ export const RawYamlEditor: React.FC<RawYamlEditorProps> = ({
       {/* Editor Body with Full Synchronized Line Numbers */}
       <div className="flex-1 flex overflow-hidden font-mono text-xs">
         <div
+ aria-hidden="true"
  ref={gutterRef}
  className={`select-none px-3 py-4 text-right border-r ${theme.borderClass} opacity-40 shrink-0 overflow-hidden leading-relaxed`}
  style={{ width: '58px' }}
@@ -124,6 +125,7 @@ export const RawYamlEditor: React.FC<RawYamlEditorProps> = ({
 
         <textarea
  ref={textareaRef}
+ aria-label="Simulation YAML configuration"
  value={value}
  onChange={(e) => onChange(e.target.value)}
  onScroll={handleScroll}
