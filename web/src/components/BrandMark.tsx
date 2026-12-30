@@ -12,7 +12,7 @@ export const BrandMark: React.FC<BrandMarkProps> = ({ className = 'h-8 w-8' }) =
     className={`${className} shrink-0 shadow-sm rounded-lg`}
     aria-hidden="true"
   >
-    <rect width="32" height="32" rx="7" fill="#526F46" />
+    <rect width="32" height="32" rx="7" fill="#526B4A" />
     <path
       d="M11 12.5L13.2 7.5H18.8L21 12.5"
       stroke="#FFFFFF"
