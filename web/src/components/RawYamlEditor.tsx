@@ -44,7 +44,7 @@ export const RawYamlEditor: React.FC<RawYamlEditorProps> = ({
  const lineCount = value.split('\n').length;
 
  return (
-    <div className={`border ${theme.borderClass} ${theme.cardClass} flex flex-col h-[700px] overflow-hidden`}>
+    <div className={`yaml-workbench border ${theme.borderClass} ${theme.cardClass} flex flex-col h-[700px] overflow-hidden`}>
       {/* Top Bar */}
       <div className={`px-4 py-3 border-b ${theme.borderClass} flex flex-wrap items-center justify-between gap-2`}>
         <div className="flex items-center gap-2">
