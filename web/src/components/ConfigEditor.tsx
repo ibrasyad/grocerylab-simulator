@@ -934,9 +934,9 @@ export const ConfigEditor: React.FC<ConfigEditorProps> = ({
               {/* Base overall multipliers */}
               <div className="p-3.5 rounded border border-inherit bg-black/5 dark:bg-white/5 space-y-2">
                 <h4 className="text-[11px] font-bold uppercase tracking-wider">Base Overall Multipliers</h4>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                <div className="flex flex-wrap items-center gap-2">
                   {(['new_user', 'visit', 'conversion'] as const).map((metric) => (
-                    <label key={metric} className="inline-flex w-fit max-w-full items-center gap-3 rounded-lg border border-inherit bg-black/5 dark:bg-white/5 px-3 py-2">
+                    <label key={metric} className="inline-flex items-center gap-2 rounded-lg border border-inherit bg-black/5 dark:bg-white/5 px-3 py-2">
                       <span className={`text-[11px] capitalize ${theme.mutedClass}`}>
                         {metric.replace('_', ' ')}
                       </span>
@@ -964,9 +964,9 @@ export const ConfigEditor: React.FC<ConfigEditorProps> = ({
  return (
                       <div key={prof} className="p-3.5 rounded border border-inherit bg-black/5 dark:bg-white/5 space-y-2">
                         <span className="font-bold text-xs capitalize text-sage">{prof}</span>
-                        <div className="space-y-1.5">
-                          <div className="flex items-center gap-2">
-                            <span className={`text-[11px] ${theme.mutedClass}`}>New User Growth</span>
+                        <div className="grid grid-cols-3 gap-2">
+                          <div className="flex flex-col items-start gap-1 rounded-md bg-black/5 dark:bg-white/5 px-2 py-2">
+                            <span className={`text-[10px] leading-tight ${theme.mutedClass}`}>New User Growth</span>
                             <input
  type="number"
  step="0.01"
@@ -975,11 +975,11 @@ export const ConfigEditor: React.FC<ConfigEditorProps> = ({
  onChange={(e) =>
  updateField(['growth', 'base', 'persona_profiles', prof, 'new_user'], parseFloat(e.target.value))
                               }
- className={`w-16 text-right rounded px-1.5 py-0.5 font-mono tabular-nums border ${theme.inputClass}`}
+ className={`w-full max-w-[4.5rem] text-right rounded px-1.5 py-0.5 font-mono tabular-nums border ${theme.inputClass}`}
                             />
                           </div>
-                          <div className="flex items-center gap-2">
-                            <span className={`text-[11px] ${theme.mutedClass}`}>Visit Engagement</span>
+                          <div className="flex flex-col items-start gap-1 rounded-md bg-black/5 dark:bg-white/5 px-2 py-2">
+                            <span className={`text-[10px] leading-tight ${theme.mutedClass}`}>Visit Engagement</span>
                             <input
  type="number"
  step="0.01"
@@ -988,11 +988,11 @@ export const ConfigEditor: React.FC<ConfigEditorProps> = ({
  onChange={(e) =>
  updateField(['growth', 'base', 'persona_profiles', prof, 'visit'], parseFloat(e.target.value))
                               }
- className={`w-16 text-right rounded px-1.5 py-0.5 font-mono tabular-nums border ${theme.inputClass}`}
+ className={`w-full max-w-[4.5rem] text-right rounded px-1.5 py-0.5 font-mono tabular-nums border ${theme.inputClass}`}
                             />
                           </div>
-                          <div className="flex items-center gap-2">
-                            <span className={`text-[11px] ${theme.mutedClass}`}>Conversion</span>
+                          <div className="flex flex-col items-start gap-1 rounded-md bg-black/5 dark:bg-white/5 px-2 py-2">
+                            <span className={`text-[10px] leading-tight ${theme.mutedClass}`}>Conversion</span>
                             <input
  type="number"
  step="0.01"
@@ -1004,7 +1004,7 @@ export const ConfigEditor: React.FC<ConfigEditorProps> = ({
  parseFloat(e.target.value)
                                 )
                               }
- className={`w-16 text-right rounded px-1.5 py-0.5 font-mono tabular-nums border ${theme.inputClass}`}
+ className={`w-full max-w-[4.5rem] text-right rounded px-1.5 py-0.5 font-mono tabular-nums border ${theme.inputClass}`}
                             />
                           </div>
                         </div>
