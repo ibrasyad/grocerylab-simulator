@@ -172,32 +172,29 @@
 }
 
 
-/* Readability defaults: the original UI used 10–12px copy throughout.
-   Keep compact metadata compact, but make labels and supporting text legible. */
-[class~="text-xs"] { font-size: 0.8125rem !important; line-height: 1.45 !important; }
-[class~="text-[11px]"] { font-size: 0.75rem !important; line-height: 1.45 !important; }
-[class~="text-[10px]"] { font-size: 0.75rem !important; line-height: 1.4 !important; }
-
 /* Consistent, accessible form controls across the configuration studio. */
-input:not([type="checkbox"]):not([type="radio"]),
+input:not([type="checkbox"]):not([type="radio"]):not([type="number"]),
 select,
 textarea {
-  min-height: 2.5rem;
+  min-height: 2.25rem;
   border-radius: 0.5rem;
   font-size: 0.875rem;
   line-height: 1.35;
-}
-
-input:not([type="checkbox"]):not([type="radio"]),
-select,
-textarea {
-  padding-block: 0.5rem;
+  padding-block: 0.45rem;
 }
 
 input[type="number"] {
-  min-width: 4.75rem;
+  min-height: 2rem;
+  border-radius: 0.5rem;
+  font-size: 0.8125rem;
+  line-height: 1.25;
+  padding-block: 0.25rem;
+}
+
+input[type="number"] {
+  min-width: 4.25rem;
   text-align: right;
-  padding-inline: 0.625rem 0.75rem;
+  padding-inline: 0.5rem;
   font-variant-numeric: tabular-nums;
   font-feature-settings: "tnum";
 }
@@ -229,9 +226,9 @@ button:disabled {
 }
 
 @media (max-width: 640px) {
-  input:not([type="checkbox"]):not([type="radio"]),
+  input:not([type="checkbox"]):not([type="radio"]):not([type="number"]),
   select,
   textarea {
-    min-height: 2.75rem;
+    min-height: 2.5rem;
   }
 }
