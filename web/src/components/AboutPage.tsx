@@ -154,7 +154,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ theme, onNavigateTab }) =>
               <button
  key={key}
  onClick={() => setSelectedTable(key)}
- className={`px-2.5 py-1 rounded text-[11px] font-mono font-medium transition ${
+ className={`px-2.5 py-1 rounded text-[11px] font-mono font-medium whitespace-nowrap transition ${
  selectedTable === key ? theme.accentClass : 'opacity-70 hover:opacity-100'
                 }`}
               >

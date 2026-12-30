@@ -44,9 +44,9 @@ export const Header: React.FC<HeaderProps> = ({
 
  return (
     <header className={`border-b ${theme.headerClass} sticky top-0 z-30 px-4 xl:px-6 py-3 transition-colors duration-150`}>
-      <div className="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <div className="max-w-7xl mx-auto flex flex-col gap-3">
         {/* Brand & Primary Tabs */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between lg:justify-start gap-3 xl:gap-5 min-w-0">
+        <div className="flex flex-wrap items-center justify-between gap-3 min-w-0">
           <div className="flex items-center gap-2.5 shrink-0 min-h-10">
             <BrandMark className="h-9 w-9" />
             <span className="font-bold text-base leading-none tracking-tight whitespace-nowrap">{SITE_CONTENT.brand.name}</span>
@@ -59,13 +59,13 @@ export const Header: React.FC<HeaderProps> = ({
           <nav
  role="tablist"
  aria-label="Primary application views"
- className="flex items-center gap-1.5 p-1.5 rounded-xl border border-inherit bg-black/5 dark:bg-white/5 overflow-x-auto"
+ className="flex flex-wrap items-center gap-1 p-1 rounded-xl border border-inherit bg-black/5 dark:bg-white/5 w-fit max-w-full"
           >
             <button
  role="tab"
  aria-selected={activeTab === 'studio'}
  onClick={() => onChangeTab('studio')}
- className={`flex items-center gap-1.5 px-3 xl:px-3.5 py-2.5 rounded-lg text-sm font-semibold whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage transition ${
+ className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-lg text-sm font-semibold whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage transition ${
  activeTab === 'studio' ? theme.accentClass : theme.mutedClass
               }`}
             >
@@ -77,7 +77,7 @@ export const Header: React.FC<HeaderProps> = ({
  role="tab"
  aria-selected={activeTab === 'dashboard'}
  onClick={() => onChangeTab('dashboard')}
- className={`flex items-center gap-1.5 px-3 xl:px-3.5 py-2.5 rounded-lg text-sm font-semibold whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage transition ${
+ className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-lg text-sm font-semibold whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage transition ${
  activeTab === 'dashboard' ? theme.accentClass : theme.mutedClass
               }`}
             >
@@ -89,7 +89,7 @@ export const Header: React.FC<HeaderProps> = ({
  role="tab"
  aria-selected={activeTab === 'yaml'}
  onClick={() => onChangeTab('yaml')}
- className={`flex items-center gap-1.5 px-3 xl:px-3.5 py-2.5 rounded-lg text-sm font-semibold whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage transition ${
+ className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-lg text-sm font-semibold whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage transition ${
  activeTab === 'yaml' ? theme.accentClass : theme.mutedClass
               }`}
             >
@@ -101,7 +101,7 @@ export const Header: React.FC<HeaderProps> = ({
  role="tab"
  aria-selected={activeTab === 'about'}
  onClick={() => onChangeTab('about')}
- className={`flex items-center gap-1.5 px-3 xl:px-3.5 py-2.5 rounded-lg text-sm font-semibold whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage transition ${
+ className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-lg text-sm font-semibold whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage transition ${
  activeTab === 'about' ? theme.accentClass : theme.mutedClass
               }`}
             >
@@ -112,7 +112,7 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
 
         {/* Right Side: Preset, Actions, Light/Dark Toggle on Far Right */}
-        <div className="flex items-center justify-end flex-wrap xl:flex-nowrap gap-2 xl:gap-2.5 shrink-0">
+        <div className="flex flex-wrap items-center justify-end gap-2 min-w-0">
           {/* Grocery Preset Dropdown */}
           <div className="flex items-center gap-2 px-3 py-2 rounded-lg border border-inherit text-sm bg-black/5 dark:bg-white/5 min-w-0">
             <Sparkles className="w-3.5 h-3.5 text-sage shrink-0" />
@@ -120,7 +120,7 @@ export const Header: React.FC<HeaderProps> = ({
  value={currentPresetId}
  onChange={(e) => onSelectPreset(e.target.value)}
  aria-label="Simulation preset"
- className="bg-transparent text-sm font-medium focus:outline-none cursor-pointer pr-1 max-w-[150px] xl:max-w-[210px] truncate"
+ className="bg-transparent text-sm font-medium focus:outline-none cursor-pointer pr-1 max-w-[min(42vw,210px)] truncate"
             >
               {PRESET_SCENARIOS.map((p) => (
                 <option key={p.id} value={p.id} className={theme.mode === 'dark' ? 'bg-[#23211C] text-[#EDE8DC]' : 'bg-[#FCFBF7] text-[#2F2F2F]'}>
