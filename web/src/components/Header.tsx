@@ -29,7 +29,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPresetId, onSelectPreset,
     <span className="brand-version">{SITE_CONTENT.brand.version}</span>
    </a>
    <nav className="primary-nav" aria-label="Main navigation">
-    {navigation.map(({id,label,icon:Icon}) => <button key={id} type="button" className={`nav-link ${activeTab===id?'is-active':''}`} aria-current={activeTab===id?'page':undefined} onClick={()=>onChangeTab(id)}>
+    {navigation.map(({id,label,icon:Icon}) => <button key={id} type="button" className={`nav-link ${activeTab===id?'is-active':''}`} aria-current={activeTab===id?'page':undefined} aria-controls="main-content" onClick={()=>onChangeTab(id)}>
      <Icon size={15} strokeWidth={1.8}/><span>{label}</span>
     </button>)}
    </nav>
@@ -41,7 +41,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPresetId, onSelectPreset,
      {copiedLink?<Check size={16}/>:<Share2 size={16}/>}<span>{copiedLink?'Copied':'Share'}</span>
     </button>
     <button type="button" onClick={onOpenExport} disabled={!hasOutput} className="icon-action export-action"><Download size={16}/><span>Export</span></button>
-    <button type="button" onClick={onRunSimulation} disabled={isRunning} className="run-action">
+    <button type="button" onClick={onRunSimulation} disabled={isRunning} aria-busy={isRunning} className="run-action">
      {isRunning?<span className="button-spinner"/>:<Play size={14} fill="currentColor"/>}<span>{isRunning?'Running':'Run simulation'}</span>
      {!isRunning&&<ArrowUpRight size={14}/>}
     </button>
