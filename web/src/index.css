@@ -125,7 +125,16 @@
     background-color: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-ui);
+    font-size: 15px;
+    line-height: 1.55;
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  button, input, select, textarea {
+    font: inherit;
+  }
+  button, select {
+    -webkit-tap-highlight-color: transparent;
   }
   ::selection {
     background: var(--color-sage-soft);
@@ -159,5 +168,71 @@
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+  }
+}
+
+
+/* Readability defaults: the original UI used 10–12px copy throughout.
+   Keep compact metadata compact, but make labels and supporting text legible. */
+@layer utilities {
+  .text-xs { font-size: 0.8125rem; line-height: 1.45; }
+  .text-\\[11px\\] { font-size: 0.75rem; line-height: 1.45; }
+  .text-\\[10px\\] { font-size: 0.75rem; line-height: 1.4; }
+}
+
+/* Consistent, accessible form controls across the configuration studio. */
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+  min-height: 2.5rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+  padding-block: 0.5rem;
+}
+
+input[type="number"] {
+  text-align: right;
+  padding-inline: 0.625rem 0.75rem;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  opacity: 0.75;
+  margin-left: 0.35rem;
+}
+
+input[type="date"],
+input[type="text"],
+input[type="search"],
+input[type="email"],
+input[type="url"],
+select,
+textarea {
+  padding-inline: 0.75rem;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--color-muted);
+  opacity: 0.8;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+@media (max-width: 640px) {
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    min-height: 2.75rem;
   }
 }

@@ -47,10 +47,10 @@ export const Header: React.FC<HeaderProps> = ({
       <div className="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
         {/* Brand & Primary Tabs */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between lg:justify-start gap-3 xl:gap-5 min-w-0">
-          <div className="flex items-baseline gap-2 shrink-0">
-            <BrandMark className="h-8 w-8 self-center" />
-            <span className="font-bold text-sm tracking-tight whitespace-nowrap">{SITE_CONTENT.brand.name}</span>
-            <span className={`text-[11px] font-mono tabular-nums whitespace-nowrap ${theme.mutedClass}`}>
+          <div className="flex items-center gap-2.5 shrink-0 min-h-10">
+            <BrandMark className="h-9 w-9" />
+            <span className="font-bold text-base leading-none tracking-tight whitespace-nowrap">{SITE_CONTENT.brand.name}</span>
+            <span className={`text-xs font-mono tabular-nums whitespace-nowrap ${theme.mutedClass}`}>
               {SITE_CONTENT.brand.version}
             </span>
           </div>
@@ -59,13 +59,13 @@ export const Header: React.FC<HeaderProps> = ({
           <nav
  role="tablist"
  aria-label="Primary application views"
- className="flex items-center gap-1 p-1 rounded-lg border border-inherit bg-black/5 dark:bg-white/5 overflow-x-auto"
+ className="flex items-center gap-1.5 p-1.5 rounded-xl border border-inherit bg-black/5 dark:bg-white/5 overflow-x-auto"
           >
             <button
  role="tab"
  aria-selected={activeTab === 'studio'}
  onClick={() => onChangeTab('studio')}
- className={`flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 rounded-md text-xs font-semibold whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage transition ${
+ className={`flex items-center gap-1.5 px-3 xl:px-3.5 py-2 rounded-lg text-sm font-semibold whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage transition ${
  activeTab === 'studio' ? theme.accentClass : 'opacity-70 hover:opacity-100'
               }`}
             >
@@ -77,7 +77,7 @@ export const Header: React.FC<HeaderProps> = ({
  role="tab"
  aria-selected={activeTab === 'dashboard'}
  onClick={() => onChangeTab('dashboard')}
- className={`flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 rounded-md text-xs font-semibold whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage transition ${
+ className={`flex items-center gap-1.5 px-3 xl:px-3.5 py-2.5 rounded-lg text-sm font-semibold whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage transition ${
  activeTab === 'dashboard' ? theme.accentClass : 'opacity-70 hover:opacity-100'
               }`}
             >
@@ -89,7 +89,7 @@ export const Header: React.FC<HeaderProps> = ({
  role="tab"
  aria-selected={activeTab === 'yaml'}
  onClick={() => onChangeTab('yaml')}
- className={`flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 rounded-md text-xs font-semibold whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage transition ${
+ className={`flex items-center gap-1.5 px-3 xl:px-3.5 py-2.5 rounded-lg text-sm font-semibold whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage transition ${
  activeTab === 'yaml' ? theme.accentClass : 'opacity-70 hover:opacity-100'
               }`}
             >
@@ -114,13 +114,13 @@ export const Header: React.FC<HeaderProps> = ({
         {/* Right Side: Preset, Actions, Light/Dark Toggle on Far Right */}
         <div className="flex items-center justify-end flex-wrap sm:flex-nowrap gap-1.5 xl:gap-2 shrink-0">
           {/* Grocery Preset Dropdown */}
-          <div className="flex items-center gap-1.5 px-2 py-1.5 rounded-md border border-inherit text-xs bg-black/5 dark:bg-white/5 min-w-0">
+          <div className="flex items-center gap-2 px-3 py-2 rounded-lg border border-inherit text-sm bg-black/5 dark:bg-white/5 min-w-0">
             <Sparkles className="w-3.5 h-3.5 text-sage shrink-0" />
             <select
  value={currentPresetId}
  onChange={(e) => onSelectPreset(e.target.value)}
  aria-label="Simulation preset"
- className="bg-transparent text-xs font-medium focus:outline-none cursor-pointer pr-1 max-w-[140px] xl:max-w-[190px] truncate"
+ className="bg-transparent text-sm font-medium focus:outline-none cursor-pointer pr-1 max-w-[150px] xl:max-w-[210px] truncate"
             >
               {PRESET_SCENARIOS.map((p) => (
                 <option key={p.id} value={p.id} className={theme.mode === 'dark' ? 'bg-[#23211C] text-[#EDE8DC]' : 'bg-[#FCFBF7] text-[#2F2F2F]'}>
@@ -153,7 +153,7 @@ export const Header: React.FC<HeaderProps> = ({
           <button
  onClick={onRunSimulation}
  disabled={isRunning}
- className={`flex items-center gap-1.5 px-3 xl:px-3.5 py-1.5 rounded-md text-xs font-bold whitespace-nowrap shrink-0 transition active:scale-95 disabled:opacity-50 ${theme.accentClass}`}
+ className={`flex items-center gap-1.5 px-3.5 xl:px-4 py-2.5 rounded-lg text-sm font-bold whitespace-nowrap shrink-0 transition active:scale-95 disabled:opacity-50 ${theme.accentClass}`}
           >
             {isRunning ? (
               <>
@@ -181,7 +181,7 @@ export const Header: React.FC<HeaderProps> = ({
           {/* Light / Dark Mode Toggle (Far Right) */}
           <button
  onClick={onToggleThemeMode}
- className={`p-1.5 rounded-md border whitespace-nowrap shrink-0 transition ${theme.buttonClass}`}
+ className={`p-2.5 rounded-lg border whitespace-nowrap shrink-0 transition ${theme.buttonClass}`}
  title={`Switch to ${theme.mode === 'light' ? 'Dark' : 'Light'} Mode`}
  aria-label={`Switch to ${theme.mode === 'light' ? 'Dark' : 'Light'} Mode`}
           >
