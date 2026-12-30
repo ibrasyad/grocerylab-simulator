@@ -35,3 +35,8 @@ main section{scroll-margin-top:100px}
 .studio-subnav-link{min-height:34px;padding:7px 11px!important;color:var(--muted)!important;border:1px solid transparent!important;background:transparent!important;font-size:11px!important}
 .studio-subnav-link:hover{color:var(--green-deep)!important;background:rgb(255 254 250 / 65%)!important}
 .studio-subnav-link.is-active{color:var(--green-deep)!important;background:var(--surface)!important;border-color:var(--line)!important;box-shadow:0 1px 2px rgb(38 41 35 / 5%)}
+
+.dashboard-kpi-card{min-height:150px;padding:20px!important;border-top:2px solid var(--line-strong)!important;background:var(--surface)!important;box-shadow:none!important}
+.dashboard-kpi-card:nth-child(1){border-top-color:var(--green)!important}
+.dashboard-kpi-card>div:first-child{font-size:10px!important;letter-spacing:.12em!important;color:var(--muted)!important}
+.dashboard-kpi-card>div:nth-child(2){margin-top:8px;font-family:var(--font-editorial);font-size:clamp(24px,2.4vw,32px);font-weight:500;letter-spacing:-.04em;color:var(--ink)}
