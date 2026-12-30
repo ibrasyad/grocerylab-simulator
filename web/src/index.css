@@ -316,3 +316,37 @@ button:disabled{filter:saturate(.45)}
  .latest-run-card:hover{transform:none}
  .run-action:hover:not(:disabled){transform:none}
 }
+
+
+/* Step 3 — responsive edge-case and touch-target refinement */
+.about-page .overflow-x-auto{max-width:100%;overscroll-behavior-inline:contain}
+.about-page .overflow-x-auto table{min-width:560px}
+.about-page button:focus-visible,.export-dialog button:focus-visible,.yaml-workbench button:focus-visible{outline:2px solid var(--green)!important;outline-offset:3px!important}
+.export-overlay{overscroll-behavior:contain}
+.export-dialog{overscroll-behavior:contain;max-height:min(88vh,820px);max-height:min(88dvh,820px)}
+.export-dialog>div:nth-child(2){min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.export-dialog>div:last-child{padding-bottom:max(18px,env(safe-area-inset-bottom))!important}
+@media(max-width:760px){
+ .about-page .gl-section-heading>div:last-child{width:100%;padding-bottom:4px;scroll-snap-type:x proximity}
+ .about-page .gl-section-heading>div:last-child>button{flex:0 0 auto;min-height:36px;scroll-snap-align:start}
+ .about-page section{min-width:0}
+ .about-page .grid{min-width:0}
+ .about-page .flex.flex-wrap.gap-1\\.5{flex-wrap:nowrap;max-width:100%;overflow-x:auto;padding-bottom:5px;overscroll-behavior-inline:contain}
+ .about-page .flex.flex-wrap.gap-1\\.5 button{flex:0 0 auto;min-height:36px}
+ .dashboard-chart-panel{min-width:0;overflow:hidden}
+ .dashboard-chart-panel .recharts-responsive-container{min-width:0}
+ .dashboard-chart-panel .recharts-cartesian-axis-tick-value{font-size:9px}
+ .studio-control-group input,.studio-control-group select,.studio-control-group button{min-height:40px}
+}
+@media(max-width:480px){
+ .export-overlay{align-items:flex-end!important}
+ .export-dialog{max-height:94vh;max-height:94dvh}
+ .export-dialog>div:first-child{padding-top:15px!important;padding-bottom:13px!important}
+ .export-dialog>div:last-child{position:sticky;bottom:0;background:var(--surface);border-top:1px solid var(--line)}
+ .about-page .overflow-x-auto table{min-width:520px}
+ .latest-run-action{min-height:36px}
+ .dashboard-chart-panel .h-64{height:205px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .about-page button,.export-dialog button,.dashboard-chart-panel button{scroll-behavior:auto!important;transition:none!important}
+}
