@@ -53,7 +53,7 @@ export const SeasonalityPanel: React.FC<SeasonalityPanelProps> = ({
 
       {/* Monthly Seasonality Multipliers */}
       <div className="p-4 rounded-lg border border-inherit bg-black/5 dark:bg-white/5 space-y-3">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div className="gl-section-heading">
           <div>
             <h4 className="font-bold uppercase tracking-wider text-sage">
  Monthly Traffic &amp; Volume Rate (Jan–Dec)
@@ -218,7 +218,7 @@ export const SeasonalityPanel: React.FC<SeasonalityPanelProps> = ({
 
       {/* Subcategory Duplicate Rule Matrix */}
       <div className="p-4 rounded-lg border border-inherit bg-black/5 dark:bg-white/5 space-y-3">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div className="gl-section-heading">
           <div>
             <h4 className="font-bold uppercase tracking-wider text-sage">
  Subcategory Basket Duplication Rules
