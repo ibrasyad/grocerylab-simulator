@@ -234,7 +234,7 @@ export function App() {
  const activeHorizonDays = output?.summary.daily_metrics.length ?? 90;
 
  return (
-    <div className="min-h-screen flex flex-col bg-paper text-ink">
+    <div className="min-h-screen flex flex-col bg-paper text-ink">\n      <a className="skip-link" href="#main-content">Skip to main content</a>
       {/* Top Header */}
       <Header
  currentPresetId={currentPresetId}
@@ -249,7 +249,7 @@ export function App() {
       />
 
       {/* Main Content Area */}
-      <main className="app-main flex-1 max-w-7xl w-full mx-auto px-4 py-4 sm:px-6 sm:py-6 space-y-5 sm:space-y-6">
+      <main id="main-content" tabIndex={-1} className="app-main flex-1 max-w-7xl w-full mx-auto px-4 py-4 sm:px-6 sm:py-6 space-y-5 sm:space-y-6">
         {activeTab !== 'about' && (
           <section className="page-intro">
             <div className="page-intro-copy">
