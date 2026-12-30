@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Play, Download, SlidersHorizontal, ChartNoAxesCombined, Code2, Info, Share2, Check, Sparkles, ArrowUpRight } from 'lucide-react';
 import { PRESET_SCENARIOS } from '../presets';
-import { ThemeConfig } from '../types/theme';
 import { SITE_CONTENT } from '../content/siteContent';
 import { BrandMark } from './BrandMark';
 
@@ -9,7 +8,7 @@ interface HeaderProps {
  currentPresetId: string; onSelectPreset: (id: string) => void; isRunning: boolean;
  onRunSimulation: () => void; onOpenExport: () => void; onCopyShareLink: () => Promise<boolean> | boolean;
  hasOutput: boolean; activeTab: 'studio' | 'dashboard' | 'yaml' | 'about';
- onChangeTab: (tab: 'studio' | 'dashboard' | 'yaml' | 'about') => void; theme: ThemeConfig;
+ onChangeTab: (tab: 'studio' | 'dashboard' | 'yaml' | 'about') => void;
 }
 const navigation = [
  { id: 'studio' as const, label: 'Studio', icon: SlidersHorizontal },
@@ -27,7 +26,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPresetId, onSelectPreset,
   <div className="header-inner">
    <a className="brand-lockup" href="#" onClick={e => { e.preventDefault(); onChangeTab('studio'); }} aria-label="GroceryLab home">
     <BrandMark className="brand-mark" /><span className="brand-name">GroceryLab<span className="brand-period">.</span></span>
-    <span className="brand-version">v{SITE_CONTENT.brand.version}</span>
+    <span className="brand-version">{SITE_CONTENT.brand.version}</span>
    </a>
    <nav className="primary-nav" aria-label="Main navigation">
     {navigation.map(({id,label,icon:Icon}) => <button key={id} type="button" className={`nav-link ${activeTab===id?'is-active':''}`} aria-current={activeTab===id?'page':undefined} onClick={()=>onChangeTab(id)}>
