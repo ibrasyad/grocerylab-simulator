@@ -234,7 +234,8 @@ export function App() {
  const activeHorizonDays = output?.summary.daily_metrics.length ?? 90;
 
  return (
-    <div className="min-h-screen flex flex-col bg-paper text-ink">\n      <a className="skip-link" href="#main-content">Skip to main content</a>
+    <div className="min-h-screen flex flex-col bg-paper text-ink">
+      <a className="skip-link" href="#main-content">Skip to main content</a>
       {/* Top Header */}
       <Header
  currentPresetId={currentPresetId}
