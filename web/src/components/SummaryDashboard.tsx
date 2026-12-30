@@ -249,10 +249,10 @@ export const SummaryDashboard: React.FC<SummaryDashboardProps> = ({
   }, [summary.category_revenue, baselineSummary]);
 
  return (
-    <div className="space-y-6">
+    <div className="dashboard-layout space-y-6">
       {/* Matched Horizon Context Strip + Engine Metadata */}
       {baselineSummary && (
-        <div className={`px-4 py-2.5 border ${theme.borderClass} ${theme.cardClass} flex flex-wrap items-center justify-between gap-2 text-xs`}>
+        <div className={`dashboard-baseline-banner px-4 py-2.5 border ${theme.borderClass} ${theme.cardClass} flex flex-wrap items-center justify-between gap-2 text-xs`}>
           <div className="flex items-center gap-2 flex-wrap">
             <GitCompareArrows className="w-4 h-4 text-sage" />
             <span className="font-semibold">Matched Baseline Active:</span>
@@ -281,7 +281,7 @@ export const SummaryDashboard: React.FC<SummaryDashboardProps> = ({
       )}
 
       {/* KPI Cards Row */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="dashboard-kpi-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Gross Revenue */}
         <div className={`dashboard-kpi-card p-5 border ${theme.borderClass} ${theme.cardClass} flex flex-col justify-between`}>
           <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider mb-2 text-muted">
@@ -364,9 +364,9 @@ export const SummaryDashboard: React.FC<SummaryDashboardProps> = ({
       </div>
 
       {/* Visual Charts Grid: Funnel Comparison + Revenue Overlay */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="dashboard-chart-grid grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Conversion Journey BarChart (Current vs Baseline) */}
-        <div className={`p-5 border ${theme.borderClass} ${theme.cardClass} flex flex-col`}>
+        <div className={`dashboard-panel dashboard-chart-panel p-5 border ${theme.borderClass} ${theme.cardClass} flex flex-col`}>
           <div className="flex items-center justify-between mb-4">
             <div>
               <h3 className="text-xs font-bold uppercase tracking-wider">Conversion Drop-off: Current vs. Baseline</h3>
@@ -439,7 +439,7 @@ export const SummaryDashboard: React.FC<SummaryDashboardProps> = ({
         </div>
 
         {/* Revenue Timeline: Current vs Baseline Overlay */}
-        <div className={`p-5 border ${theme.borderClass} ${theme.cardClass} flex flex-col`}>
+        <div className={`dashboard-panel dashboard-chart-panel p-5 border ${theme.borderClass} ${theme.cardClass} flex flex-col`}>
           <div className="flex items-center justify-between gap-2 mb-4">
             <div>
               <h3 className="text-xs font-bold uppercase tracking-wider">Revenue Trend: Current vs. Baseline</h3>
@@ -513,9 +513,9 @@ export const SummaryDashboard: React.FC<SummaryDashboardProps> = ({
 
       {/* Period Difference (Variance) Chart + Category Diff Breakdown */}
       {baselineSummary && (
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="dashboard-chart-grid grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Revenue Difference (Current - Baseline) Bar Chart */}
-          <div className={`p-5 border ${theme.borderClass} ${theme.cardClass} flex flex-col`}>
+          <div className={`dashboard-panel dashboard-chart-panel p-5 border ${theme.borderClass} ${theme.cardClass} flex flex-col`}>
             <div className="flex items-center justify-between mb-4">
               <div>
                 <h3 className="text-xs font-bold uppercase tracking-wider">Revenue Variance (&Delta; Current &minus; Baseline)</h3>
@@ -566,7 +566,7 @@ export const SummaryDashboard: React.FC<SummaryDashboardProps> = ({
           </div>
 
           {/* Category Revenue Variance Breakdown */}
-          <div className={`p-5 border ${theme.borderClass} ${theme.cardClass} flex flex-col`}>
+          <div className={`dashboard-panel dashboard-chart-panel p-5 border ${theme.borderClass} ${theme.cardClass} flex flex-col`}>
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
                 <Layers className="w-4 h-4 text-sage" />
@@ -619,7 +619,7 @@ export const SummaryDashboard: React.FC<SummaryDashboardProps> = ({
 
       {/* YAML Parameter Diff ("What Changed vs. Default") */}
       {configYaml && (
-        <div className={`p-5 border ${theme.borderClass} ${theme.cardClass} space-y-3`}>
+        <div className={`dashboard-panel dashboard-diff-panel p-5 border ${theme.borderClass} ${theme.cardClass} space-y-3`}>
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <FileDiff className="w-4 h-4 text-sage" />
@@ -691,7 +691,7 @@ export const SummaryDashboard: React.FC<SummaryDashboardProps> = ({
       )}
 
       {/* Top Products Table */}
-      <div className={`p-5 border ${theme.borderClass} ${theme.cardClass}`}>
+      <div className={`dashboard-panel dashboard-table-panel p-5 border ${theme.borderClass} ${theme.cardClass}`}>
         <div className="flex items-center gap-2 mb-4">
           <Award className="w-4 h-4 text-sage" />
           <h3 className="text-xs font-bold uppercase tracking-wider">Top Selling Grocery Items</h3>
