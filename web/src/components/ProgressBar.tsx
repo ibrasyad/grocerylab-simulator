@@ -26,7 +26,7 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
  const pct = Math.min(100, Math.round((currentDay / safeTotal) * 100));
 
  return (
-    <div className={`p-4 border ${theme.borderClass} ${theme.cardClass} shadow-md space-y-2 animate-in fade-in duration-150`}>
+    <div className={`simulation-progress p-4 border ${theme.borderClass} ${theme.cardClass} shadow-md space-y-2 animate-in fade-in duration-150`}>
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
         <div className="flex items-center gap-2 flex-wrap">
           <div className="w-2 h-2 rounded-full bg-sage animate-pulse" />
