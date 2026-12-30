@@ -38,3 +38,8 @@ wasm-bindgen-test = "0.3"
 opt-level = 3
 lto = true
 codegen-units = 1
+
+[package.metadata.wasm-pack]
+# wasm-opt's current parser rejects the multi-table Wasm emitted by wasm-bindgen.
+# Rust/Wasm compilation remains enabled; only the optional binary optimization is skipped.
+wasm-opt = false
