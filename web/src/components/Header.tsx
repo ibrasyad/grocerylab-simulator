@@ -66,7 +66,7 @@ export const Header: React.FC<HeaderProps> = ({
  aria-selected={activeTab === 'studio'}
  onClick={() => onChangeTab('studio')}
  className={`flex items-center gap-1.5 px-3 xl:px-3.5 py-2.5 rounded-lg text-sm font-semibold whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage transition ${
- activeTab === 'studio' ? theme.accentClass : 'opacity-70 hover:opacity-100'
+ activeTab === 'studio' ? theme.accentClass : theme.mutedClass
               }`}
             >
               <Sliders className="w-3.5 h-3.5 shrink-0" />
@@ -78,7 +78,7 @@ export const Header: React.FC<HeaderProps> = ({
  aria-selected={activeTab === 'dashboard'}
  onClick={() => onChangeTab('dashboard')}
  className={`flex items-center gap-1.5 px-3 xl:px-3.5 py-2.5 rounded-lg text-sm font-semibold whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage transition ${
- activeTab === 'dashboard' ? theme.accentClass : 'opacity-70 hover:opacity-100'
+ activeTab === 'dashboard' ? theme.accentClass : theme.mutedClass
               }`}
             >
               <BarChart3 className="w-3.5 h-3.5 shrink-0" />
@@ -90,7 +90,7 @@ export const Header: React.FC<HeaderProps> = ({
  aria-selected={activeTab === 'yaml'}
  onClick={() => onChangeTab('yaml')}
  className={`flex items-center gap-1.5 px-3 xl:px-3.5 py-2.5 rounded-lg text-sm font-semibold whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage transition ${
- activeTab === 'yaml' ? theme.accentClass : 'opacity-70 hover:opacity-100'
+ activeTab === 'yaml' ? theme.accentClass : theme.mutedClass
               }`}
             >
               <Code className="w-3.5 h-3.5 shrink-0" />
@@ -102,7 +102,7 @@ export const Header: React.FC<HeaderProps> = ({
  aria-selected={activeTab === 'about'}
  onClick={() => onChangeTab('about')}
  className={`flex items-center gap-1.5 px-3 xl:px-3.5 py-2.5 rounded-lg text-sm font-semibold whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage transition ${
- activeTab === 'about' ? theme.accentClass : 'opacity-70 hover:opacity-100'
+ activeTab === 'about' ? theme.accentClass : theme.mutedClass
               }`}
             >
               <Info className="w-3.5 h-3.5 shrink-0" />
