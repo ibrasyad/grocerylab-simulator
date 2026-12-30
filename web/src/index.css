@@ -25,3 +25,13 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{m
 main h2{font-family:var(--font-editorial);font-size:clamp(19px,2vw,25px);font-weight:500;line-height:1.2;text-transform:none;letter-spacing:-.025em}
 .gl-section-heading h2,.gl-section-heading h3{font-family:var(--font-editorial);font-size:21px;font-weight:500;line-height:1.25;text-transform:none;letter-spacing:-.02em}
 main section{scroll-margin-top:100px}
+
+.studio-overview-panel,.studio-advanced-panel{padding:clamp(18px,2.5vw,30px)!important}
+.studio-overview-panel{background:var(--surface);border-top:2px solid var(--green)!important}
+.studio-disclosure{min-height:42px;padding:0 16px!important;border-color:var(--line-strong)!important;background:var(--surface)!important;color:var(--green-deep)!important}
+.studio-disclosure:hover{border-color:var(--green)!important;background:var(--green-soft)!important}
+.studio-advanced-panel{background:var(--surface)}
+.studio-subnav{gap:4px!important;padding:5px!important;background:var(--paper-deep)!important;border-color:var(--line)!important}
+.studio-subnav-link{min-height:34px;padding:7px 11px!important;color:var(--muted)!important;border:1px solid transparent!important;background:transparent!important;font-size:11px!important}
+.studio-subnav-link:hover{color:var(--green-deep)!important;background:rgb(255 254 250 / 65%)!important}
+.studio-subnav-link.is-active{color:var(--green-deep)!important;background:var(--surface)!important;border-color:var(--line)!important;box-shadow:0 1px 2px rgb(38 41 35 / 5%)}
