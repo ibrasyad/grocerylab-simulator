@@ -77,7 +77,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ theme, onNavigateTab }) =>
         </div>
 
         <div className="flex flex-wrap items-center gap-3 pt-1">
-          <button
+          <button type="button"
  onClick={() => onNavigateTab('studio')}
  className={`flex items-center gap-2 px-4 py-2 rounded-md text-xs font-semibold transition ${theme.accentClass}`}
           >
@@ -85,7 +85,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ theme, onNavigateTab }) =>
             <span>{frontmatter.ctaPrimary}</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
-          <button
+          <button type="button"
  onClick={() => onNavigateTab('dashboard')}
  className={`flex items-center gap-2 px-4 py-2 rounded-md text-xs font-semibold border transition ${theme.buttonClass}`}
           >
@@ -149,9 +149,12 @@ export const AboutPage: React.FC<AboutPageProps> = ({ theme, onNavigateTab }) =>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-1 p-1 rounded-lg border border-inherit bg-black/5 dark:bg-white/5">
+          <div className="flex flex-wrap items-center gap-1 p-1 rounded-lg border border-inherit bg-black/5 dark:bg-white/5" role="tablist" aria-label="Exported data tables">
             {(Object.keys(schemaTables) as SchemaTableKey[]).map((key) => (
-              <button
+              <button type="button"
+ role="tab"
+ aria-selected={selectedTable === key}
+ aria-controls="about-schema-panel"
  key={key}
  onClick={() => setSelectedTable(key)}
  className={`px-2.5 py-1 rounded text-[11px] font-mono font-medium whitespace-nowrap transition ${
@@ -165,7 +168,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ theme, onNavigateTab }) =>
         </div>
 
         {activeSchema && (
-          <div className={`pt-3 border-t ${theme.borderClass} space-y-3`}>
+          <div id="about-schema-panel" role="tabpanel" tabIndex={0} aria-label={`${activeSchema.filename} schema`} className={`pt-3 border-t ${theme.borderClass} space-y-3`}>
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
               <span className="font-semibold">{activeSchema.description}</span>
               <span className={`font-mono text-xs ${theme.mutedClass}`}>
@@ -209,10 +212,11 @@ export const AboutPage: React.FC<AboutPageProps> = ({ theme, onNavigateTab }) =>
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-wrap gap-1.5" role="group" aria-label="Simulation lever glossary">
           {simulationLevers.map((lever) => (
-            <button
+            <button type="button"
  key={lever.key}
+ aria-pressed={selectedLever === lever.key}
  onClick={() => setSelectedLever(lever.key)}
  className={`px-2.5 py-1.5 rounded border text-[11px] font-mono font-medium transition ${
  selectedLever === lever.key
@@ -262,10 +266,11 @@ export const AboutPage: React.FC<AboutPageProps> = ({ theme, onNavigateTab }) =>
           </div>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2" role="group" aria-label="Simulation trace steps">
           {traceSteps.map((item, idx) => (
-            <button
+            <button type="button"
  key={item.step}
+ aria-pressed={selectedTraceStep === idx}
  onClick={() => setSelectedTraceStep(idx)}
  className={`p-2.5 rounded border text-left transition ${
  selectedTraceStep === idx
