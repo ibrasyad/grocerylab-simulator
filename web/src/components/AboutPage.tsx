@@ -1,15 +1,15 @@
 import React, { useState } from 'react';
 import {
-  ArrowRight,
-  Database,
-  Layers,
-  GitBranch,
-  BarChart3,
-  Sliders,
-  Compass,
-  BookOpen,
-  Footprints,
-  Sparkles,
+ ArrowRight,
+ Database,
+ Layers,
+ GitBranch,
+ BarChart3,
+ Sliders,
+ Compass,
+ BookOpen,
+ Footprints,
+ Sparkles,
 } from 'lucide-react';
 import { ThemeConfig } from '../types/theme';
 import { SITE_CONTENT, SchemaTableKey } from '../content/siteContent';
@@ -17,8 +17,8 @@ import { ABOUT_CONTENT } from '../content/aboutContent';
 import { MarkdownRenderer } from './MarkdownRenderer';
 
 interface AboutPageProps {
-  theme: ThemeConfig;
-  onNavigateTab: (tab: 'studio' | 'dashboard' | 'yaml' | 'about') => void;
+ theme: ThemeConfig;
+ onNavigateTab: (tab: 'studio' | 'dashboard' | 'yaml' | 'about') => void;
 }
 
 const KNOWN_SECTION_IDS = new Set([
@@ -30,29 +30,29 @@ const KNOWN_SECTION_IDS = new Set([
 ]);
 
 export const AboutPage: React.FC<AboutPageProps> = ({ theme, onNavigateTab }) => {
-  const { frontmatter, sections } = ABOUT_CONTENT;
-  const aboutSpec = SITE_CONTENT.about;
-  const schemaTables = aboutSpec.schemaTables;
-  const simulationLevers = aboutSpec.simulationLevers;
-  const traceSteps = aboutSpec.traceOrderSteps;
+ const { frontmatter, sections } = ABOUT_CONTENT;
+ const aboutSpec = SITE_CONTENT.about;
+ const schemaTables = aboutSpec.schemaTables;
+ const simulationLevers = aboutSpec.simulationLevers;
+ const traceSteps = aboutSpec.traceOrderSteps;
 
-  const [selectedTable, setSelectedTable] = useState<SchemaTableKey>('transactions');
-  const [selectedLever, setSelectedLever] = useState<string>(simulationLevers[0]?.key || 'visit_decay');
-  const [selectedTraceStep, setSelectedTraceStep] = useState<number>(0);
+ const [selectedTable, setSelectedTable] = useState<SchemaTableKey>('transactions');
+ const [selectedLever, setSelectedLever] = useState<string>(simulationLevers[0]?.key || 'visit_decay');
+ const [selectedTraceStep, setSelectedTraceStep] = useState<number>(0);
 
-  const findSection = (id: string) => sections.find((s) => s.id === id);
-  const whySection = findSection('why-i-made-this');
-  const whatSection = findSection('what-it-does');
-  const aiSection = findSection('ai-acknowledgment');
-  const archSection = aiSection || findSection('architecture-evolution');
-  const practiceSection = findSection('great-ways-to-practice-with-the-output');
-  const extraSections = sections.filter((s) => !KNOWN_SECTION_IDS.has(s.id));
+ const findSection = (id: string) => sections.find((s) => s.id === id);
+ const whySection = findSection('why-i-made-this');
+ const whatSection = findSection('what-it-does');
+ const aiSection = findSection('ai-acknowledgment');
+ const archSection = aiSection || findSection('architecture-evolution');
+ const practiceSection = findSection('great-ways-to-practice-with-the-output');
+ const extraSections = sections.filter((s) => !KNOWN_SECTION_IDS.has(s.id));
 
-  const activeSchema = schemaTables[selectedTable];
-  const activeLever = simulationLevers.find((l) => l.key === selectedLever) || simulationLevers[0];
-  const activeTrace = traceSteps[selectedTraceStep] || traceSteps[0];
+ const activeSchema = schemaTables[selectedTable];
+ const activeLever = simulationLevers.find((l) => l.key === selectedLever) || simulationLevers[0];
+ const activeTrace = traceSteps[selectedTraceStep] || traceSteps[0];
 
-  return (
+ return (
     <div className="space-y-8 max-w-5xl mx-auto">
       {/* Hero / Story Introduction (Frontmatter from about.md) */}
       <section className={`p-6 md:p-8 border ${theme.borderClass} ${theme.cardClass} space-y-5`}>
@@ -66,28 +66,28 @@ export const AboutPage: React.FC<AboutPageProps> = ({ theme, onNavigateTab }) =>
         </div>
 
         <div className="space-y-3 max-w-3xl">
-          <h1 className="text-2xl md:text-3xl font-bold tracking-tight [text-wrap:balance]">
+          <h1 className="text-2xl md:text-3xl font-display font-medium tracking-tight [text-wrap:balance]">
             {frontmatter.title}
           </h1>
           <MarkdownRenderer
-            content={frontmatter.lead}
-            theme={theme}
-            className="text-sm [&_p]:text-sm"
+ content={frontmatter.lead}
+ theme={theme}
+ className="text-sm [&_p]:text-sm"
           />
         </div>
 
         <div className="flex flex-wrap items-center gap-3 pt-1">
           <button
-            onClick={() => onNavigateTab('studio')}
-            className={`flex items-center gap-2 px-4 py-2 rounded-md text-xs font-semibold transition ${theme.accentClass}`}
+ onClick={() => onNavigateTab('studio')}
+ className={`flex items-center gap-2 px-4 py-2 rounded-md text-xs font-semibold transition ${theme.accentClass}`}
           >
             <Sliders className="w-3.5 h-3.5" />
             <span>{frontmatter.ctaPrimary}</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
           <button
-            onClick={() => onNavigateTab('dashboard')}
-            className={`flex items-center gap-2 px-4 py-2 rounded-md text-xs font-semibold border transition ${theme.buttonClass}`}
+ onClick={() => onNavigateTab('dashboard')}
+ className={`flex items-center gap-2 px-4 py-2 rounded-md text-xs font-semibold border transition ${theme.buttonClass}`}
           >
             <BarChart3 className="w-3.5 h-3.5" />
             <span>{frontmatter.ctaSecondary}</span>
@@ -101,7 +101,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ theme, onNavigateTab }) =>
           {whySection && (
             <div className={`p-6 border ${theme.borderClass} ${theme.cardClass} space-y-3`}>
               <div className="flex items-center gap-2">
-                <Compass className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                <Compass className="w-4 h-4 text-sage" />
                 <h2 className="text-sm font-bold uppercase tracking-wider">{whySection.title}</h2>
               </div>
               <MarkdownRenderer content={whySection.body} theme={theme} />
@@ -111,7 +111,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ theme, onNavigateTab }) =>
           {whatSection && (
             <div className={`p-6 border ${theme.borderClass} ${theme.cardClass} space-y-3`}>
               <div className="flex items-center gap-2">
-                <Layers className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                <Layers className="w-4 h-4 text-sage" />
                 <h2 className="text-sm font-bold uppercase tracking-wider">{whatSection.title}</h2>
               </div>
               <MarkdownRenderer content={whatSection.body} theme={theme} />
@@ -142,7 +142,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ theme, onNavigateTab }) =>
       <section className={`p-6 border ${theme.borderClass} ${theme.cardClass} space-y-4`}>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <Database className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+            <Database className="w-4 h-4 text-sage" />
             <div>
               <h2 className="text-sm font-bold uppercase tracking-wider">{aboutSpec.schemaTitle}</h2>
               <p className={`text-xs ${theme.mutedClass}`}>{aboutSpec.schemaSubtitle}</p>
@@ -152,10 +152,10 @@ export const AboutPage: React.FC<AboutPageProps> = ({ theme, onNavigateTab }) =>
           <div className="flex flex-wrap items-center gap-1 p-1 rounded-lg border border-inherit bg-black/5 dark:bg-white/5">
             {(Object.keys(schemaTables) as SchemaTableKey[]).map((key) => (
               <button
-                key={key}
-                onClick={() => setSelectedTable(key)}
-                className={`px-2.5 py-1 rounded text-[11px] font-mono font-medium transition ${
-                  selectedTable === key ? theme.accentClass : 'opacity-70 hover:opacity-100'
+ key={key}
+ onClick={() => setSelectedTable(key)}
+ className={`px-2.5 py-1 rounded text-[11px] font-mono font-medium transition ${
+ selectedTable === key ? theme.accentClass : 'opacity-70 hover:opacity-100'
                 }`}
               >
                 {schemaTables[key].filename}
@@ -169,7 +169,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ theme, onNavigateTab }) =>
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
               <span className="font-semibold">{activeSchema.description}</span>
               <span className={`font-mono text-[11px] ${theme.mutedClass}`}>
-                Grain: {activeSchema.grain}
+ Grain: {activeSchema.grain}
               </span>
             </div>
 
@@ -201,7 +201,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ theme, onNavigateTab }) =>
       <section className={`p-6 border ${theme.borderClass} ${theme.cardClass} space-y-4`}>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <BookOpen className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+            <BookOpen className="w-4 h-4 text-sage" />
             <div>
               <h2 className="text-sm font-bold uppercase tracking-wider">{aboutSpec.glossaryTitle}</h2>
               <p className={`text-xs ${theme.mutedClass}`}>{aboutSpec.glossarySubtitle}</p>
@@ -212,10 +212,10 @@ export const AboutPage: React.FC<AboutPageProps> = ({ theme, onNavigateTab }) =>
         <div className="flex flex-wrap gap-1.5">
           {simulationLevers.map((lever) => (
             <button
-              key={lever.key}
-              onClick={() => setSelectedLever(lever.key)}
-              className={`px-2.5 py-1.5 rounded border text-[11px] font-mono font-medium transition ${
-                selectedLever === lever.key
+ key={lever.key}
+ onClick={() => setSelectedLever(lever.key)}
+ className={`px-2.5 py-1.5 rounded border text-[11px] font-mono font-medium transition ${
+ selectedLever === lever.key
                   ? theme.accentClass
                   : `${theme.borderClass} opacity-75 hover:opacity-100`
               }`}
@@ -230,20 +230,20 @@ export const AboutPage: React.FC<AboutPageProps> = ({ theme, onNavigateTab }) =>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="font-mono font-bold text-sm">{activeLever.label}</span>
               <span className={`font-mono text-[11px] ${theme.mutedClass}`}>
-                YAML: {activeLever.yamlPath}
+ YAML: {activeLever.yamlPath}
               </span>
             </div>
             <p className="font-medium">{activeLever.summary}</p>
             <div className={`grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 border-t ${theme.borderClass}`}>
               <div>
                 <div className={`text-[10px] font-bold uppercase tracking-wider ${theme.mutedClass}`}>
-                  How It Runs
+ How It Runs
                 </div>
                 <p className={`mt-1 leading-relaxed ${theme.mutedClass}`}>{activeLever.mechanism}</p>
               </div>
               <div>
                 <div className={`text-[10px] font-bold uppercase tracking-wider ${theme.mutedClass}`}>
-                  Dataset Impact
+ Dataset Impact
                 </div>
                 <p className={`mt-1 leading-relaxed ${theme.mutedClass}`}>{activeLever.outputImpact}</p>
               </div>
@@ -255,7 +255,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ theme, onNavigateTab }) =>
       {/* Trace One Simulated Order Walkthrough */}
       <section className={`p-6 border ${theme.borderClass} ${theme.cardClass} space-y-4`}>
         <div className="flex items-center gap-2">
-          <Footprints className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+          <Footprints className="w-4 h-4 text-sage" />
           <div>
             <h2 className="text-sm font-bold uppercase tracking-wider">{aboutSpec.traceTitle}</h2>
             <p className={`text-xs ${theme.mutedClass}`}>{aboutSpec.traceSubtitle}</p>
@@ -265,10 +265,10 @@ export const AboutPage: React.FC<AboutPageProps> = ({ theme, onNavigateTab }) =>
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
           {traceSteps.map((item, idx) => (
             <button
-              key={item.step}
-              onClick={() => setSelectedTraceStep(idx)}
-              className={`p-2.5 rounded border text-left transition ${
-                selectedTraceStep === idx
+ key={item.step}
+ onClick={() => setSelectedTraceStep(idx)}
+ className={`p-2.5 rounded border text-left transition ${
+ selectedTraceStep === idx
                   ? theme.accentClass
                   : `${theme.borderClass} opacity-75 hover:opacity-100`
               }`}
@@ -283,7 +283,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ theme, onNavigateTab }) =>
           <div className={`p-4 border ${theme.borderClass} bg-black/5 dark:bg-white/5 space-y-2 text-xs`}>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="font-bold">
-                Step {activeTrace.step}: {activeTrace.title}
+ Step {activeTrace.step}: {activeTrace.title}
               </span>
             </div>
             <div className={`p-2.5 rounded border ${theme.borderClass} font-mono text-[11px] overflow-x-auto`}>
@@ -297,15 +297,15 @@ export const AboutPage: React.FC<AboutPageProps> = ({ theme, onNavigateTab }) =>
       {/* AI Acknowledgment / Architecture Evolution & Practice Use Cases (Rendered from about.md) */}
       {(archSection || practiceSection) && (
         <section
-          className={`grid grid-cols-1 ${archSection && practiceSection ? 'md:grid-cols-2' : ''} gap-6`}
+ className={`grid grid-cols-1 ${archSection && practiceSection ? 'md:grid-cols-2' : ''} gap-6`}
         >
           {archSection && (
             <div className={`p-6 border ${theme.borderClass} ${theme.cardClass} space-y-3`}>
               <div className="flex items-center gap-2">
                 {aiSection ? (
-                  <Sparkles className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                  <Sparkles className="w-4 h-4 text-sage" />
                 ) : (
-                  <GitBranch className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                  <GitBranch className="w-4 h-4 text-sage" />
                 )}
                 <h2 className="text-sm font-bold uppercase tracking-wider">{archSection.title}</h2>
               </div>

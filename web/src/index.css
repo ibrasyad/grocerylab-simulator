@@ -1,13 +1,143 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Metric-adjusted local fallback faces from ibnulab-portfolio to minimize font-swap reflow */
+@font-face {
+  font-family: "Lora Fallback Georgia";
+  src: local("Georgia"), local("Georgia Regular");
+  font-style: normal;
+  font-weight: 400;
+  size-adjust: 104.98%;
+  ascent-override: 95.83%;
+  descent-override: 26.10%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Lora Fallback Times";
+  src: local("Times New Roman"), local("Times New Roman Regular"), local("TimesNewRomanPSMT"), local("Liberation Serif");
+  font-style: normal;
+  font-weight: 400;
+  size-adjust: 113.14%;
+  ascent-override: 88.91%;
+  descent-override: 24.22%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Lora Fallback Noto";
+  src: local("Noto Serif"), local("NotoSerif-Regular");
+  font-style: normal;
+  font-weight: 400;
+  size-adjust: 97.44%;
+  ascent-override: 103.25%;
+  descent-override: 28.12%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Playfair Display Fallback Georgia";
+  src: local("Georgia"), local("Georgia Regular");
+  font-style: normal;
+  font-weight: 400;
+  size-adjust: 101.39%;
+  ascent-override: 106.72%;
+  descent-override: 24.76%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Playfair Display Fallback Times";
+  src: local("Times New Roman"), local("Times New Roman Regular"), local("TimesNewRomanPSMT"), local("Liberation Serif");
+  font-style: normal;
+  font-weight: 400;
+  size-adjust: 111.26%;
+  ascent-override: 97.25%;
+  descent-override: 22.56%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Playfair Display Fallback Noto";
+  src: local("Noto Serif"), local("NotoSerif-Regular");
+  font-style: normal;
+  font-weight: 400;
+  size-adjust: 93.65%;
+  ascent-override: 115.54%;
+  descent-override: 26.80%;
+  line-gap-override: 0%;
+}
+
+:root {
+  color-scheme: light;
+  --color-paper: #F8F5ED;
+  --color-surface: #F5EFE6;
+  --color-surface-elevated: #FCFBF7;
+  --color-ink: #2F2F2F;
+  --color-muted: #625D53;
+  --color-border: #D8CCBA;
+  --color-sage: #526F46;
+  --color-sage-hover: #445D3A;
+  --color-sage-soft: #DCE5D5;
+  --color-earth: #8B6F4E;
+  --color-danger: #B55245;
+  --color-danger-hover: #994338;
+  --color-focus: rgb(107 143 91 / 28%);
+}
+
+.dark {
+  color-scheme: dark;
+  --color-paper: #1A1916;
+  --color-surface: #23211C;
+  --color-surface-elevated: #2A2721;
+  --color-ink: #EDE8DC;
+  --color-muted: #A9A192;
+  --color-border: #3E3A32;
+  --color-sage: #8FB07F;
+  --color-sage-hover: #A2C293;
+  --color-sage-soft: rgb(143 176 127 / 18%);
+  --color-earth: #C0A079;
+  --color-danger: #D97E72;
+  --color-danger-hover: #E3958B;
+  --color-focus: rgb(143 176 127 / 32%);
+}
+
+@theme inline {
+  --color-paper: var(--color-paper);
+  --color-surface: var(--color-surface);
+  --color-surface-elevated: var(--color-surface-elevated);
+  --color-ink: var(--color-ink);
+  --color-muted: var(--color-muted);
+  --color-border: var(--color-border);
+  --color-sage: var(--color-sage);
+  --color-sage-hover: var(--color-sage-hover);
+  --color-sage-soft: var(--color-sage-soft);
+  --color-earth: var(--color-earth);
+  --color-danger: var(--color-danger);
+  --color-danger-hover: var(--color-danger-hover);
+
+  --font-display: "Playfair Display", "Playfair Display Fallback Georgia", "Playfair Display Fallback Times", "Playfair Display Fallback Noto", Georgia, serif;
+  --font-body: "Lora", "Lora Fallback Georgia", "Lora Fallback Times", "Lora Fallback Noto", Georgia, serif;
+  --font-script: "Dancing Script", cursive;
+  --font-ui: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
 @layer base {
+  html {
+    background-color: var(--color-paper);
+  }
   body {
-    @apply antialiased;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-ui);
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--color-sage-soft);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--color-focus);
   }
 }
 
-/* Custom scrollbars (neutral so they read correctly in both themes) */
+/* Warm neutral scrollbars for both light and dark modes */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -16,9 +146,18 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.45);
+  background: color-mix(in srgb, var(--color-muted) 35%, transparent);
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(148, 163, 184, 0.75);
+  background: color-mix(in srgb, var(--color-muted) 55%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }
