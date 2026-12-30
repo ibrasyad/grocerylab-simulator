@@ -18,6 +18,16 @@ import { SITE_CONTENT } from './content/siteContent';
 import { BarChart2, AlertCircle, X } from 'lucide-react';
 import * as yaml from 'js-yaml';
 
+type AppSection = 'studio' | 'dashboard' | 'yaml' | 'about';
+
+function getSectionFromHash(): AppSection {
+  if (typeof window === 'undefined') return 'studio';
+  const section = window.location.hash.replace(/^#\\/?/, '');
+  return section === 'analytics' ? 'dashboard'
+    : section === 'yaml' || section === 'about' || section === 'studio' ? section
+    : 'studio';
+}
+
 function extractDateBounds(yamlStr: string): { startDate: string; endDate: string; totalDays: number } {
  try {
  const parsed = yaml.load(yamlStr) as any;
@@ -47,7 +57,7 @@ function buildBaselineYamlForWindow(startDate: string, endDate: string): string 
 export function App() {
  const initialScenario = useMemo(() => hydrateScenarioFromUrl(), []);
 
- const [activeTab, setActiveTab] = useState<'studio' | 'dashboard' | 'yaml' | 'about'>('studio');
+ const [activeTab, setActiveTab] = useState<AppSection>(getSectionFromHash);
 
  const [currentPresetId, setCurrentPresetId] = useState<string>(initialScenario.presetId);
  const [configYaml, setConfigYaml] = useState<string>(initialScenario.configYaml);
@@ -71,6 +81,23 @@ export function App() {
  const [isExportOpen, setIsExportOpen] = useState<boolean>(false);
 
  const theme = EDITORIAL_THEME;
+
+  // Keep section navigation in sync with the URL and browser history.
+  useEffect(() => {
+    const syncSectionFromUrl = () => setActiveTab(getSectionFromHash());
+    window.addEventListener('hashchange', syncSectionFromUrl);
+    return () => window.removeEventListener('hashchange', syncSectionFromUrl);
+  }, []);
+
+  const handleNavigateTab = (tab: AppSection) => {
+    const urlSection = tab === 'dashboard' ? 'analytics' : tab;
+    const nextHash = `#/${urlSection}`;
+    if (window.location.hash !== nextHash) {
+      window.location.hash = nextHash;
+    } else {
+      setActiveTab(tab);
+    }
+  };
 
   // Execute initial simulation inside background worker on mount
  useEffect(() => {
@@ -201,7 +228,7 @@ export function App() {
  setBaselineOutput(matchedBaseline);
  setEngineUsed(res.engine);
  setElapsedMs(res.elapsedMs);
- setActiveTab('dashboard');
+ handleNavigateTab('dashboard');
     } catch (err: any) {
  if (err?.message !== 'Simulation cancelled by user.') {
  setSimError(err?.message || 'Simulation failed. Check your YAML configuration.');
@@ -246,7 +273,7 @@ export function App() {
  onCopyShareLink={handleCopyShareLink}
  hasOutput={output !== null}
  activeTab={activeTab}
- onChangeTab={setActiveTab}
+ onChangeTab={handleNavigateTab}
       />
 
       {/* Main Content Area */}
@@ -314,7 +341,7 @@ export function App() {
             {output && (
               <button
                 type="button"
-                onClick={() => setActiveTab('dashboard')}
+                onClick={() => handleNavigateTab('dashboard')}
                 className={`latest-run-card p-4 border ${theme.borderClass} ${theme.cardClass} flex items-center justify-between text-left`}
                 aria-label="Open dashboard for the latest completed simulation"
               >
@@ -383,7 +410,7 @@ export function App() {
         {/* Tab 4: About Page */}
         {activeTab === 'about' && (
           <div className="animate-in fade-in duration-150">
-            <AboutPage theme={theme} onNavigateTab={setActiveTab} />
+            <AboutPage theme={theme} onNavigateTab={handleNavigateTab} />
           </div>
         )}
       </main>
