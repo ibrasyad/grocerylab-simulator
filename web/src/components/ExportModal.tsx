@@ -218,14 +218,14 @@ export const ExportModal: React.FC<ExportModalProps> = ({
 
  return (
     <div
- className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4"
+ className="export-overlay fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4"
  onClick={onClose}
  role="dialog"
  aria-modal="true"
  aria-labelledby="export-modal-title"
     >
       <div
- className={`border ${theme.borderClass} ${theme.cardClass} w-full max-w-xl shadow-2xl overflow-hidden flex flex-col`}
+ className={`export-dialog border ${theme.borderClass} ${theme.cardClass} w-full max-w-xl shadow-2xl overflow-hidden flex flex-col`}
  onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
