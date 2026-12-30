@@ -449,7 +449,7 @@ export const SummaryDashboard: React.FC<SummaryDashboardProps> = ({
             {/* Aggregation Toggles: Daily, Weekly, Monthly, Yearly */}
             <div className="flex items-center gap-1 p-0.5 rounded border border-inherit bg-black/5 dark:bg-white/5 text-[11px]">
               {(['daily', 'weekly', 'monthly', 'yearly'] as AggregationInterval[]).map((mode) => (
-                <button
+                <button type="button"
  key={mode}
  onClick={() => setInterval(mode)}
  className={`px-2 py-0.5 rounded capitalize font-medium transition ${
@@ -638,8 +638,10 @@ export const SummaryDashboard: React.FC<SummaryDashboardProps> = ({
             </div>
 
             {yamlDiff.entries.length > 0 && (
-              <button
+              <button type="button"
  onClick={() => setIsDiffExpanded((prev) => !prev)}
+ aria-expanded={isDiffExpanded}
+ aria-controls="yaml-diff-content"
  className={`flex items-center gap-1 px-2.5 py-1 rounded border text-[11px] font-medium transition ${theme.buttonClass}`}
               >
                 <span>{isDiffExpanded ? 'Hide Diff' : 'Show Diff'}</span>
@@ -649,7 +651,7 @@ export const SummaryDashboard: React.FC<SummaryDashboardProps> = ({
           </div>
 
           {isDiffExpanded && yamlDiff.entries.length > 0 && (
-            <div className="space-y-2">
+            <div id="yaml-diff-content" className="space-y-2">
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
                   <thead>
@@ -676,7 +678,7 @@ export const SummaryDashboard: React.FC<SummaryDashboardProps> = ({
               </div>
 
               {yamlDiff.entries.length > 8 && (
-                <button
+                <button type="button"
  onClick={() => setShowAllDiffs((prev) => !prev)}
  className={`text-[11px] font-mono underline underline-offset-2 ${theme.mutedClass} hover:opacity-100`}
                 >
