@@ -16,6 +16,7 @@ export const RawYamlEditor: React.FC<RawYamlEditorProps> = ({
  theme,
 }) => {
  const [copied, setCopied] = useState(false);
+ const [copyError, setCopyError] = useState(false);
  const [confirmReset, setConfirmReset] = useState(false);
  const gutterRef = useRef<HTMLDivElement>(null);
  const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -24,10 +25,17 @@ export const RawYamlEditor: React.FC<RawYamlEditorProps> = ({
  const validation = validateSimulationConfig(value);
  const parseError = validation.valid ? null : validation.errors.join(' ');
 
- const handleCopy = () => {
- navigator.clipboard.writeText(value);
+ const handleCopy = async () => {
+ setCopyError(false);
+ try {
+ if (!navigator.clipboard?.writeText) throw new Error('Clipboard access is unavailable.');
+ await navigator.clipboard.writeText(value);
  setCopied(true);
- setTimeout(() => setCopied(false), 2000);
+ window.setTimeout(() => setCopied(false), 2000);
+ } catch {
+ setCopied(false);
+ setCopyError(true);
+ }
   };
 
  const handleConfirmReset = () => {
@@ -68,6 +76,7 @@ export const RawYamlEditor: React.FC<RawYamlEditorProps> = ({
           )}
 
           <button
+ type="button"
  onClick={handleCopy}
  className={`flex items-center gap-1 px-2.5 py-1 text-xs font-medium rounded border ${theme.buttonClass} transition`}
  title="Copy YAML to clipboard"
@@ -79,13 +88,15 @@ export const RawYamlEditor: React.FC<RawYamlEditorProps> = ({
           {confirmReset ? (
             <div className="flex items-center gap-1.5">
               <button
+ type="button"
  onClick={handleConfirmReset}
  className="px-2.5 py-1 text-xs font-semibold rounded bg-danger text-white hover:bg-danger-hover transition"
               >
  Confirm Reset
               </button>
               <button
- onClick={() => setConfirmReset(false)}
+ type="button"
+ onClick={() => setConfirmReset(false)
  className={`px-2 py-1 text-xs font-medium rounded border ${theme.buttonClass} transition`}
               >
  Cancel
@@ -93,13 +104,17 @@ export const RawYamlEditor: React.FC<RawYamlEditorProps> = ({
             </div>
           ) : (
             <button
- onClick={() => setConfirmReset(true)}
+ type="button"
+ onClick={() => setConfirmReset(true)
  className={`flex items-center gap-1 px-2.5 py-1 text-xs font-medium rounded border ${theme.buttonClass} transition`}
  title="Reset to default YAML"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Reset</span>
             </button>
+          )}
+          {copyError && (
+            <span className="text-[11px] text-danger" role="status" aria-live="polite">Clipboard access failed</span>
           )}
         </div>
       </div>
