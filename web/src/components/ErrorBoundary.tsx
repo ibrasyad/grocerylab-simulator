@@ -44,7 +44,7 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
 
  return (
       <div className="min-h-screen bg-paper text-ink flex items-center justify-center p-6">
-        <div className="max-w-lg w-full bg-surface-elevated dark:bg-surface border border-border rounded-[12px] p-6 space-y-4 shadow-sm">
+        <div className="error-recovery-panel max-w-lg w-full bg-surface-elevated dark:bg-surface border border-border rounded-[12px] p-6 space-y-4 shadow-sm">
           <div className="flex items-center gap-2.5 text-danger">
             <AlertTriangle className="w-5 h-5 shrink-0" />
             <h1 className="text-base font-bold tracking-tight">Something went wrong in GroceryLab</h1>

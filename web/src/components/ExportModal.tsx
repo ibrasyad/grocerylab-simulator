@@ -134,6 +134,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({
  const [downloadSuccess, setDownloadSuccess] = useState<string | null>(null);
  const [includePersona, setIncludePersona] = useState(false);
  const closeButtonRef = useRef<HTMLButtonElement>(null);
+ const dialogRef = useRef<HTMLDivElement>(null);
 
  useEffect(() => {
  if (!isOpen) return;
@@ -141,16 +142,40 @@ export const ExportModal: React.FC<ExportModalProps> = ({
  const previouslyFocused = document.activeElement as HTMLElement | null;
  closeButtonRef.current?.focus();
 
+ const previousOverflow = document.body.style.overflow;
+ document.body.style.overflow = 'hidden';
+
  const handleKeyDown = (event: KeyboardEvent) => {
  if (event.key === 'Escape') {
  event.preventDefault();
  onClose();
-      }
-    };
+ return;
+ }
+ if (event.key !== 'Tab' || !dialogRef.current) return;
+
+ const focusable = Array.from(dialogRef.current.querySelectorAll<HTMLElement>(
+ 'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
+ ));
+ if (focusable.length === 0) {
+ event.preventDefault();
+ dialogRef.current.focus();
+ return;
+ }
+ const first = focusable[0];
+ const last = focusable[focusable.length - 1];
+ if (event.shiftKey && document.activeElement === first) {
+ event.preventDefault();
+ last.focus();
+ } else if (!event.shiftKey && document.activeElement === last) {
+ event.preventDefault();
+ first.focus();
+ }
+ };
 
  window.addEventListener('keydown', handleKeyDown);
  return () => {
  window.removeEventListener('keydown', handleKeyDown);
+ document.body.style.overflow = previousOverflow;
  previouslyFocused?.focus?.();
     };
   }, [isOpen, onClose]);
@@ -218,14 +243,15 @@ export const ExportModal: React.FC<ExportModalProps> = ({
 
  return (
     <div
- className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4"
+ className="export-overlay fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4"
  onClick={onClose}
  role="dialog"
  aria-modal="true"
  aria-labelledby="export-modal-title"
+ aria-describedby="export-modal-description"
     >
       <div
- className={`border ${theme.borderClass} ${theme.cardClass} w-full max-w-xl shadow-2xl overflow-hidden flex flex-col`}
+ className={`export-dialog border ${theme.borderClass} ${theme.cardClass} w-full max-w-xl shadow-2xl overflow-hidden flex flex-col`}
  onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
@@ -236,7 +262,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({
  Export Dataset Packages
             </h2>
           </div>
-          <button
+          <button type="button"
  ref={closeButtonRef}
  onClick={onClose}
  aria-label="Close export modal"
@@ -249,7 +275,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({
         {/* Body */}
         <div className="p-6 space-y-4">
           {downloadSuccess && (
-            <div className="p-3 bg-sage/10 border border-sage/20 text-sage rounded text-xs flex items-center gap-2">
+            <div className="p-3 bg-sage/10 border border-sage/20 text-sage rounded text-xs flex items-center gap-2" role="status" aria-live="polite">
               <CheckCircle2 className="w-4 h-4 shrink-0" />
               <span>Downloaded <strong>{downloadSuccess}</strong> successfully!</span>
             </div>
@@ -262,11 +288,11 @@ export const ExportModal: React.FC<ExportModalProps> = ({
                 <h3 className="text-xs font-bold uppercase tracking-wide text-sage">Complete Dataset ZIP Bundle</h3>
                 <span className="text-[10px] font-mono opacity-75">100% Full Export</span>
               </div>
-              <p className={`text-[11px] ${theme.mutedClass} mt-0.5`}>
+              <p id="export-modal-description" className={`text-[11px] ${theme.mutedClass} mt-0.5`}>
  Includes all 5 CSV tables, active <span className="font-mono">simulation_config.yaml</span>, and <span className="font-mono">README_SQL_STARTER.md</span>.
               </p>
             </div>
-            <button
+            <button type="button"
  onClick={downloadAllZip}
  disabled={isZipping}
  className={`px-3.5 py-1.5 text-xs font-bold rounded shadow-sm flex items-center gap-1.5 shrink-0 transition active:scale-95 disabled:opacity-50 ${theme.accentClass}`}
@@ -318,10 +344,11 @@ export const ExportModal: React.FC<ExportModalProps> = ({
                       <div className={`text-[10px] ${theme.mutedClass}`}>{t.desc} &bull; {t.count.toLocaleString()} rows</div>
                     </div>
                   </div>
-                  <button
+                  <button type="button"
  onClick={() => triggerDownload(t.name, t.getter(), 'text/csv')}
  className={`p-1.5 rounded border ${theme.buttonClass} transition`}
  title={`Download ${t.name}`}
+ aria-label={`Download ${t.name} CSV`}
                   >
                     <Download className="w-3.5 h-3.5" />
                   </button>
@@ -333,7 +360,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({
 
         {/* Footer */}
         <div className={`px-6 py-3 border-t ${theme.borderClass} flex justify-end bg-black/5 dark:bg-white/5`}>
-          <button
+          <button type="button"
  onClick={onClose}
  className={`px-3 py-1 text-xs font-medium rounded border ${theme.buttonClass}`}
           >
