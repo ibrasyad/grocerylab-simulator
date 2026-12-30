@@ -430,7 +430,7 @@ export const CatalogPanel: React.FC<CatalogPanelProps> = ({
                       <div className="flex items-center gap-1 shrink-0">
                         <button
  onClick={() => handleToggleDuplicates(subcatKey)}
- className={`px-1.5 py-0.5 rounded text-[9px] font-mono border transition ${
+ className={`px-1.5 py-0.5 rounded text-[10px] font-mono border transition ${
  allowDup
                               ? 'border-sage/30 text-sage'
                               : 'border-earth/40 text-earth bg-earth/10'
