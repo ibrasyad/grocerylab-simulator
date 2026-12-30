@@ -283,7 +283,7 @@ export const SummaryDashboard: React.FC<SummaryDashboardProps> = ({
       {/* KPI Cards Row */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Gross Revenue */}
-        <div className={`p-5 border ${theme.borderClass} ${theme.cardClass} flex flex-col justify-between`}>
+        <div className={`dashboard-kpi-card p-5 border ${theme.borderClass} ${theme.cardClass} flex flex-col justify-between`}>
           <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider mb-2 text-muted">
             <span>Total Revenue</span>
             <DollarSign className="w-4 h-4 opacity-80" />
@@ -302,7 +302,7 @@ export const SummaryDashboard: React.FC<SummaryDashboardProps> = ({
         </div>
 
         {/* Completed Orders */}
-        <div className={`p-5 border ${theme.borderClass} ${theme.cardClass} flex flex-col justify-between`}>
+        <div className={`dashboard-kpi-card p-5 border ${theme.borderClass} ${theme.cardClass} flex flex-col justify-between`}>
           <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider mb-2 text-muted">
             <span>Completed Orders</span>
             <ShoppingCart className="w-4 h-4 opacity-80" />
@@ -323,7 +323,7 @@ export const SummaryDashboard: React.FC<SummaryDashboardProps> = ({
         </div>
 
         {/* Funnel Conversion */}
-        <div className={`p-5 border ${theme.borderClass} ${theme.cardClass} flex flex-col justify-between`}>
+        <div className={`dashboard-kpi-card p-5 border ${theme.borderClass} ${theme.cardClass} flex flex-col justify-between`}>
           <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider mb-2 text-muted">
             <span>Funnel Conversion</span>
             <Percent className="w-4 h-4 opacity-80" />
@@ -344,7 +344,7 @@ export const SummaryDashboard: React.FC<SummaryDashboardProps> = ({
         </div>
 
         {/* Average Order Value */}
-        <div className={`p-5 border ${theme.borderClass} ${theme.cardClass} flex flex-col justify-between`}>
+        <div className={`dashboard-kpi-card p-5 border ${theme.borderClass} ${theme.cardClass} flex flex-col justify-between`}>
           <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider mb-2 text-muted">
             <span>Average Order Value</span>
             <TrendingUp className="w-4 h-4 opacity-80" />
