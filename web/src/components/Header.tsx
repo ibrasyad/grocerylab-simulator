@@ -1,168 +1,52 @@
 import React, { useState } from 'react';
-import { Play, Download, Sparkles, Sliders, BarChart3, Code, Sun, Moon, Info, Share2, Check } from 'lucide-react';
+import { Play, Download, SlidersHorizontal, ChartNoAxesCombined, Code2, Info, Share2, Check, Sparkles, ArrowUpRight } from 'lucide-react';
 import { PRESET_SCENARIOS } from '../presets';
 import { ThemeConfig } from '../types/theme';
 import { SITE_CONTENT } from '../content/siteContent';
 import { BrandMark } from './BrandMark';
 
 interface HeaderProps {
- currentPresetId: string;
- onSelectPreset: (id: string) => void;
- isRunning: boolean;
- onRunSimulation: () => void;
- onOpenExport: () => void;
- onCopyShareLink: () => Promise<boolean> | boolean;
- hasOutput: boolean;
- activeTab: 'studio' | 'dashboard' | 'yaml' | 'about';
- onChangeTab: (tab: 'studio' | 'dashboard' | 'yaml' | 'about') => void;
- theme: ThemeConfig;
- onToggleThemeMode: () => void;
+ currentPresetId: string; onSelectPreset: (id: string) => void; isRunning: boolean;
+ onRunSimulation: () => void; onOpenExport: () => void; onCopyShareLink: () => Promise<boolean> | boolean;
+ hasOutput: boolean; activeTab: 'studio' | 'dashboard' | 'yaml' | 'about';
+ onChangeTab: (tab: 'studio' | 'dashboard' | 'yaml' | 'about') => void; theme: ThemeConfig;
 }
-
-export const Header: React.FC<HeaderProps> = ({
- currentPresetId,
- onSelectPreset,
- isRunning,
- onRunSimulation,
- onOpenExport,
- onCopyShareLink,
- hasOutput,
- activeTab,
- onChangeTab,
- theme,
- onToggleThemeMode,
-}) => {
+const navigation = [
+ { id: 'studio' as const, label: 'Studio', icon: SlidersHorizontal },
+ { id: 'dashboard' as const, label: 'Analytics', icon: ChartNoAxesCombined },
+ { id: 'yaml' as const, label: 'YAML', icon: Code2 },
+ { id: 'about' as const, label: 'About', icon: Info },
+];
+export const Header: React.FC<HeaderProps> = ({ currentPresetId, onSelectPreset, isRunning, onRunSimulation, onOpenExport, onCopyShareLink, hasOutput, activeTab, onChangeTab }) => {
  const [copiedLink, setCopiedLink] = useState(false);
-
  const handleShareClick = async () => {
- const ok = await onCopyShareLink();
- if (ok) {
- setCopiedLink(true);
- setTimeout(() => setCopiedLink(false), 2000);
-    }
-  };
-
- return (
-    <header className={`border-b ${theme.headerClass} sticky top-0 z-30 px-3 xl:px-5 py-2 transition-colors duration-150`}>
-      <div className="max-w-7xl mx-auto flex flex-wrap xl:flex-nowrap items-center gap-x-4 gap-y-2 min-w-0">
-        {/* Brand */}
-        <div className="flex items-center gap-2 shrink-0 min-h-9">
-          <BrandMark className="h-8 w-8" />
-          <span className="font-bold text-sm leading-none tracking-tight whitespace-nowrap">{SITE_CONTENT.brand.name}</span>
-          <span className={`text-[10px] font-mono tabular-nums whitespace-nowrap ${theme.mutedClass}`}>
-            {SITE_CONTENT.brand.version}
-          </span>
-        </div>
-
-        {/* Primary View Tabs */}
-        <nav
-          role="tablist"
-          aria-label="Primary application views"
-          className="flex flex-nowrap items-center gap-0.5 p-0.5 rounded-lg border border-inherit bg-black/5 dark:bg-white/5 shrink-0"
-        >
-          <button
-            role="tab"
-            aria-selected={activeTab === 'studio'}
-            onClick={() => onChangeTab('studio')}
-            className={`flex items-center gap-1 px-2 py-1.5 rounded-md text-xs font-semibold whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage transition ${activeTab === 'studio' ? theme.accentClass : theme.mutedClass}`}
-          >
-            <Sliders className="w-3 h-3 shrink-0" />
-            <span>{SITE_CONTENT.nav.studio}</span>
-          </button>
-          <button
-            role="tab"
-            aria-selected={activeTab === 'dashboard'}
-            onClick={() => onChangeTab('dashboard')}
-            className={`flex items-center gap-1 px-2 py-1.5 rounded-md text-xs font-semibold whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage transition ${activeTab === 'dashboard' ? theme.accentClass : theme.mutedClass}`}
-          >
-            <BarChart3 className="w-3 h-3 shrink-0" />
-            <span>{SITE_CONTENT.nav.dashboard}</span>
-          </button>
-          <button
-            role="tab"
-            aria-selected={activeTab === 'yaml'}
-            onClick={() => onChangeTab('yaml')}
-            className={`flex items-center gap-1 px-2 py-1.5 rounded-md text-xs font-semibold whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage transition ${activeTab === 'yaml' ? theme.accentClass : theme.mutedClass}`}
-          >
-            <Code className="w-3 h-3 shrink-0" />
-            <span>{SITE_CONTENT.nav.yaml}</span>
-          </button>
-          <button
-            role="tab"
-            aria-selected={activeTab === 'about'}
-            onClick={() => onChangeTab('about')}
-            className={`flex items-center gap-1 px-2 py-1.5 rounded-md text-xs font-semibold whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage transition ${activeTab === 'about' ? theme.accentClass : theme.mutedClass}`}
-          >
-            <Info className="w-3 h-3 shrink-0" />
-            <span>{SITE_CONTENT.nav.about}</span>
-          </button>
-        </nav>
-
-        {/* Preset and actions */}
-        <div className="flex flex-1 flex-wrap xl:flex-nowrap items-center justify-end gap-1.5 min-w-0">
-          <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-inherit text-xs bg-black/5 dark:bg-white/5 min-w-0">
-            <Sparkles className="w-3 h-3 text-sage shrink-0" />
-            <select
-              value={currentPresetId}
-              onChange={(e) => onSelectPreset(e.target.value)}
-              aria-label="Simulation preset"
-              className="bg-transparent text-xs font-medium focus:outline-none cursor-pointer pr-1 w-36 max-w-[18vw] truncate"
-            >
-              {PRESET_SCENARIOS.map((p) => (
-                <option key={p.id} value={p.id} className={theme.mode === 'dark' ? 'bg-[#23211C] text-[#EDE8DC]' : 'bg-[#FCFBF7] text-[#2F2F2F]'}>
-                  {p.title}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <button
-            onClick={handleShareClick}
-            className={`flex items-center gap-1 px-2.5 py-2 rounded-lg text-xs font-semibold border whitespace-nowrap shrink-0 transition ${theme.buttonClass}`}
-            title="Copy shareable scenario URL"
-            aria-label={copiedLink ? "Link copied" : "Share scenario"}
-          >
-            {copiedLink ? <Check className="w-3.5 h-3.5 text-sage shrink-0" /> : <Share2 className="w-3.5 h-3.5 shrink-0" />}
-            <span>{copiedLink ? 'Copied!' : 'Share'}</span>
-          </button>
-
-          <button
-            onClick={onRunSimulation}
-            disabled={isRunning}
-            className={`flex items-center gap-1 px-3 py-2 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 transition active:scale-95 disabled:opacity-50 ${theme.accentClass}`}
-          >
-            {isRunning ? (
-              <>
-                <div className="w-3 h-3 border-2 border-current border-t-transparent rounded-full animate-spin shrink-0" />
-                <span>Running</span>
-              </>
-            ) : (
-              <>
-                <Play className="w-3 h-3 fill-current shrink-0" />
-                <span>Run</span>
-              </>
-            )}
-          </button>
-
-          <button
-            onClick={onOpenExport}
-            disabled={!hasOutput}
-            className={`flex items-center gap-1 px-2.5 py-2 rounded-lg text-xs font-semibold border whitespace-nowrap shrink-0 transition disabled:opacity-40 ${theme.buttonClass}`}
-          >
-            <Download className="w-3 h-3 shrink-0" />
-            <span>Download ZIP</span>
-          </button>
-
-          <button
-            onClick={onToggleThemeMode}
-            className={`p-2 rounded-lg border whitespace-nowrap shrink-0 transition ${theme.buttonClass}`}
-            title={`Switch to ${theme.mode === 'light' ? 'Dark' : 'Light'} Mode`}
-            aria-label={`Switch to ${theme.mode === 'light' ? 'Dark' : 'Light'} Mode`}
-          >
-            {theme.mode === 'light' ? <Moon className="w-3.5 h-3.5 text-muted" /> : <Sun className="w-3.5 h-3.5 text-earth" />}
-          </button>
-        </div>
-      </div>
-    </header>
-  );
+  const ok = await onCopyShareLink();
+  if (ok) { setCopiedLink(true); setTimeout(() => setCopiedLink(false), 2000); }
+ };
+ return <header className="site-header">
+  <div className="header-inner">
+   <a className="brand-lockup" href="#" onClick={e => { e.preventDefault(); onChangeTab('studio'); }} aria-label="GroceryLab home">
+    <BrandMark className="brand-mark" /><span className="brand-name">GroceryLab<span className="brand-period">.</span></span>
+    <span className="brand-version">v{SITE_CONTENT.brand.version}</span>
+   </a>
+   <nav className="primary-nav" aria-label="Main navigation">
+    {navigation.map(({id,label,icon:Icon}) => <button key={id} type="button" className={`nav-link ${activeTab===id?'is-active':''}`} aria-current={activeTab===id?'page':undefined} onClick={()=>onChangeTab(id)}>
+     <Icon size={15} strokeWidth={1.8}/><span>{label}</span>
+    </button>)}
+   </nav>
+   <div className="header-actions">
+    <label className="preset-control"><Sparkles size={14}/><select value={currentPresetId} onChange={e=>onSelectPreset(e.target.value)} aria-label="Simulation preset">
+     {PRESET_SCENARIOS.map(p=><option key={p.id} value={p.id}>{p.title}</option>)}
+    </select></label>
+    <button type="button" onClick={handleShareClick} className="icon-action" title="Copy shareable scenario URL" aria-label={copiedLink?'Link copied':'Share scenario'}>
+     {copiedLink?<Check size={16}/>:<Share2 size={16}/>}<span>{copiedLink?'Copied':'Share'}</span>
+    </button>
+    <button type="button" onClick={onOpenExport} disabled={!hasOutput} className="icon-action export-action"><Download size={16}/><span>Export</span></button>
+    <button type="button" onClick={onRunSimulation} disabled={isRunning} className="run-action">
+     {isRunning?<span className="button-spinner"/>:<Play size={14} fill="currentColor"/>}<span>{isRunning?'Running':'Run simulation'}</span>
+     {!isRunning&&<ArrowUpRight size={14}/>}
+    </button>
+   </div>
+  </div>
+ </header>;
 };

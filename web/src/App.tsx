@@ -11,31 +11,12 @@ import { DEFAULT_CONFIG_YAML } from './engine/defaultConfig';
 import { runSimulationAsync, RunningTask } from './engine/engineClient';
 import { EngineKind, WorkerProgressPhase } from './engine/workerProtocol';
 import { SimulationOutput } from './types/simulation';
-import { ThemeMode, SWISS_THEMES } from './types/theme';
+import { SWISS_THEMES } from './types/theme';
 import { buildShareUrl, hydrateScenarioFromUrl } from './utils/shareUrl';
 import { validateSimulationConfig } from './utils/configValidation';
 import { SITE_CONTENT } from './content/siteContent';
-import { Sparkles, BarChart2, AlertCircle, X } from 'lucide-react';
+import { BarChart2, AlertCircle, X } from 'lucide-react';
 import * as yaml from 'js-yaml';
-
-const THEME_STORAGE_KEY = 'grocerylab-theme';
-
-function loadInitialTheme(): ThemeMode {
- try {
- if (typeof window !== 'undefined') {
- const saved = window.localStorage?.getItem(THEME_STORAGE_KEY);
- if (saved === 'light' || saved === 'dark') {
- return saved;
-      }
- if (window.matchMedia?.('(prefers-color-scheme: dark)')?.matches) {
- return 'dark';
-      }
-    }
-  } catch {
-    // Ignore storage access errors in sandboxed frames
-  }
- return 'light';
-}
 
 function extractDateBounds(yamlStr: string): { startDate: string; endDate: string; totalDays: number } {
  try {
@@ -66,7 +47,6 @@ function buildBaselineYamlForWindow(startDate: string, endDate: string): string 
 export function App() {
  const initialScenario = useMemo(() => hydrateScenarioFromUrl(), []);
 
- const [themeMode, setThemeMode] = useState<ThemeMode>(loadInitialTheme);
  const [activeTab, setActiveTab] = useState<'studio' | 'dashboard' | 'yaml' | 'about'>('studio');
 
  const [currentPresetId, setCurrentPresetId] = useState<string>(initialScenario.presetId);
@@ -90,20 +70,7 @@ export function App() {
  const [simError, setSimError] = useState<string | null>(initialScenario.error);
  const [isExportOpen, setIsExportOpen] = useState<boolean>(false);
 
- const theme = SWISS_THEMES[themeMode];
-
- useEffect(() => {
- if (typeof document !== 'undefined') {
- document.documentElement.classList.toggle('dark', themeMode === 'dark');
-    }
- try {
- if (typeof window !== 'undefined') {
- window.localStorage?.setItem(THEME_STORAGE_KEY, themeMode);
-      }
-    } catch {
-      // Ignore storage access errors in restricted environments
-    }
-  }, [themeMode]);
+ const theme = SWISS_THEMES.light;
 
   // Execute initial simulation inside background worker on mount
  useEffect(() => {
@@ -267,7 +234,7 @@ export function App() {
  const activeHorizonDays = output?.summary.daily_metrics.length ?? 90;
 
  return (
-    <div className={`min-h-screen flex flex-col ${theme.bodyClass} transition-colors duration-150`}>
+    <div className="min-h-screen flex flex-col bg-paper text-ink">
       {/* Top Header */}
       <Header
  currentPresetId={currentPresetId}
@@ -280,7 +247,6 @@ export function App() {
  activeTab={activeTab}
  onChangeTab={setActiveTab}
  theme={theme}
- onToggleThemeMode={() => setThemeMode((m) => (m === 'light' ? 'dark' : 'light'))}
       />
 
       {/* Main Content Area */}
@@ -415,11 +381,7 @@ export function App() {
       <footer className={`border-t ${theme.borderClass} py-3.5 px-6 text-center text-xs ${theme.mutedClass} flex flex-wrap items-center justify-center gap-x-2 gap-y-1`}>
         <span>{SITE_CONTENT.brand.footerLabel}</span>
         <span aria-hidden="true">&middot;</span>
-        <span>Theme: {theme.name}</span>
-        <span aria-hidden="true">&middot;</span>
-        <span className="flex items-center gap-1 text-sage">
-          <Sparkles className="w-3 h-3" /> {SITE_CONTENT.brand.zeroComputeLabel}
-        </span>
+        <span>{SITE_CONTENT.brand.zeroComputeLabel}</span>
       </footer>
     </div>
   );
