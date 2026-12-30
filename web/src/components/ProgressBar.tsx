@@ -26,11 +26,11 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
  const pct = Math.min(100, Math.round((currentDay / safeTotal) * 100));
 
  return (
-    <div className={`simulation-progress p-4 border ${theme.borderClass} ${theme.cardClass} shadow-md space-y-2 animate-in fade-in duration-150`}>
+    <div className={`simulation-progress p-4 border ${theme.borderClass} ${theme.cardClass} shadow-md space-y-2 animate-in fade-in duration-150`} role="group" aria-label="Simulation progress">
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
         <div className="flex items-center gap-2 flex-wrap">
           <div className="w-2 h-2 rounded-full bg-sage animate-pulse" />
-          <span className="font-semibold">
+          <span className="font-semibold" role="status" aria-live="polite">
             {phase === 'baseline' ? 'Matching Baseline' : 'Simulating'} Day {currentDay} of {safeTotal}
           </span>
           <span className="font-mono text-[11px] opacity-70 px-1.5 py-0.5 rounded border border-inherit">
@@ -54,7 +54,7 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
           )}
         </div>
       </div>
-      <div className="w-full bg-black/10 dark:bg-white/10 h-1.5 rounded-full overflow-hidden">
+      <div className="w-full bg-black/10 dark:bg-white/10 h-1.5 rounded-full overflow-hidden" role="progressbar" aria-label="Simulation completion" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} aria-valuetext={`${pct}% complete`}>
         <div
  className="bg-sage h-full transition-all duration-100 ease-out"
  style={{ width: `${pct}%` }}
