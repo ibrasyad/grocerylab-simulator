@@ -350,3 +350,59 @@ button:disabled{filter:saturate(.45)}
 @media(prefers-reduced-motion:reduce){
  .about-page button,.export-dialog button,.dashboard-chart-panel button{scroll-behavior:auto!important;transition:none!important}
 }
+
+
+/* Compact mobile header: keep navigation visible without a bulky stacked menu. */
+@media(max-width:680px){
+ .header-inner{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto auto;
+  grid-template-areas:
+   "brand run run"
+   "nav nav nav"
+   "preset share export";
+  align-items:center;
+  column-gap:7px;
+  row-gap:8px;
+  padding:10px 0 8px;
+ }
+ .brand-lockup{grid-area:brand;min-width:0}
+ .primary-nav{
+  grid-area:nav;
+  width:100%;
+  height:40px;
+  margin:0;
+  padding:0;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:4px;
+  border-top:1px solid var(--line-soft);
+  overflow:visible;
+ }
+ .nav-link{
+  min-width:0;
+  min-height:38px;
+  justify-content:center;
+  gap:5px;
+  padding:0 3px;
+  font-size:10px;
+ }
+ .nav-link svg{width:14px;height:14px;flex:0 0 auto}
+ .nav-link.is-active:after{bottom:0}
+ .header-actions{display:contents}
+ .preset-control{grid-area:preset;min-width:0;width:100%;max-width:none;min-height:36px;padding:6px 8px}
+ .preset-control select{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px}
+ .header-actions .icon-action{min-width:0;min-height:36px;padding:0 9px}
+ .header-actions .icon-action:not(.export-action){grid-area:share}
+ .header-actions .export-action{grid-area:export}
+ .header-actions .run-action{grid-area:run;min-height:36px;padding:0 11px}
+}
+@media(max-width:380px){
+ .header-inner{column-gap:5px}
+ .nav-link{gap:3px;font-size:9px}
+ .nav-link svg{width:13px;height:13px}
+ .header-actions .icon-action{padding-inline:7px}
+ .header-actions .icon-action:not(.export-action) span{display:none}
+ .header-actions .export-action span{font-size:10px}
+ .header-actions .run-action{padding-inline:8px;font-size:10px}
+}
